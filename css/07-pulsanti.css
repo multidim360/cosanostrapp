@@ -1,0 +1,110 @@
+/* Pulsanti (primario, secondario, scuro, outline, astensione) */
+.primary-action,
+.secondary-action,
+.dark-action,
+.light-action,
+.outline-action,
+.privacy-action,
+.abstain-action {
+  width: 100%;
+  min-height: 56px;
+  font-family: var(--font-condensed);
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 2px solid #0000;
+  border-radius: 2px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.15;
+  transition:
+    transform 0.15s,
+    background-color 0.15s,
+    color 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+  display: inline-flex;
+}
+.primary-action {
+  color: #fff8e9;
+  background: var(--red);
+  border-color: var(--red);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.primary-action:hover:not(:disabled) {
+  background: var(--red-dark);
+  border-color: var(--red-dark);
+  box-shadow: 7px 7px 0 var(--ink);
+  transform: translate(-2px, -2px);
+}
+.primary-action:active:not(:disabled),
+.dark-action:active:not(:disabled),
+.light-action:active:not(:disabled),
+.privacy-action:active:not(:disabled) {
+  box-shadow: 2px 2px 0 var(--ink);
+  transform: translate(2px, 2px);
+}
+.primary-action:disabled,
+.dark-action:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.secondary-action {
+  color: var(--ink);
+  border-color: var(--ink);
+  background: 0 0;
+}
+.secondary-action:hover {
+  color: var(--paper-bright);
+  background: var(--ink);
+}
+.dark-action {
+  color: var(--paper-bright);
+  background: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 5px 5px 0 var(--gold);
+  margin-top: 28px;
+}
+.dark-action:hover:not(:disabled) {
+  color: #fff;
+  box-shadow: 7px 7px 0 var(--gold);
+  background: #080807;
+  transform: translate(-2px, -2px);
+}
+.outline-action {
+  color: var(--blue-dark);
+  border-color: var(--blue);
+  background: 0 0;
+}
+.outline-action:hover {
+  color: #fff;
+  background: var(--blue);
+}
+.light-action {
+  color: var(--ink);
+  background: var(--paper-bright);
+  border-color: var(--paper-bright);
+  box-shadow: 5px 5px #00000061;
+}
+.abstain-action {
+  color: var(--ink);
+  background: 0 0;
+  border-color: #201f1b85;
+  margin-top: 12px;
+}
+.abstain-action:hover {
+  border-color: var(--ink);
+  background: #201f1b14;
+}
+.abstain-action.selected {
+  color: var(--paper-bright);
+  background: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 4px 4px 0 var(--gold);
+}
+

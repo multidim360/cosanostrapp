@@ -1,0 +1,93 @@
+/* Scelta del numero di giocatori e dei bersagli */
+.segmented.player-count {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 8px 0 0;
+}
+.roles-summary {
+  margin: 8px 0 4px;
+}
+.segmented.target-pick {
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+}
+@media (min-width: 700px) {
+  .segmented.player-count {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+}
+.sign-picker:not(.police) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.sign-picker.police.with-extra {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 700px) {
+  .sign-picker.police.with-extra {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+/* icone delle difese gia' attive sulla persona */
+.choice-grid button {
+  position: relative;
+}
+.choice-badges {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  gap: 4px;
+  background: transparent !important;
+  width: auto !important;
+  height: auto !important;
+}
+.choice-badges i {
+  font-style: normal;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--gold, #c9a45c);
+  color: #1a1a1a;
+  font-size: 15px;
+  line-height: 1;
+}
+.choice-badges i svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+/* Nome di chi ha il telefono in mano */
+.game-holder {
+  display: inline-block;
+  margin-left: 0.9em;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: rgba(224, 185, 104, 0.18);
+  color: var(--gold, #e0b968);
+  white-space: nowrap;
+}
+.game-holder strong {
+  color: inherit;
+  font-weight: 800;
+}
+.setup-count {
+  break-inside: avoid;
+}
+/* configurazione: tre colonne esplicite su schermi grandi in orizzontale */
+@media (min-width: 900px) and (min-height: 500px) and (orientation: landscape) {
+  .app-shell > main.setup-page,
+  main.setup-page {
+    columns: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    column-gap: 40px;
+  }
+  .setup-page .setup-col {
+    min-width: 0;
+  }
+  .setup-page .sticky-action {
+    grid-column: 1 / -1;
+  }
+}

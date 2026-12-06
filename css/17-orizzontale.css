@@ -1,0 +1,125 @@
+/* SCHERMI GRANDI IN ORIZZONTALE (tablet, portatili, TV): si usa tutta la larghezza */
+@media (min-width: 900px) and (min-height: 500px) and (orientation: landscape) {
+  html {
+    font-size: clamp(16px, 0.6vw + 0.6vh + 6px, 24px);
+  }
+  .app-shell {
+    width: 100%;
+    box-shadow: none;
+  }
+  .app-shell:before {
+    display: none;
+  }
+
+  /* pagine di gioco: due colonne, centrate su schermi molto larghi */
+  .content-page,
+  .action-page,
+  .verdict-page,
+  .discussion-page,
+  .vote-page,
+  .private-dossier {
+    columns: 2;
+    column-gap: 56px;
+    padding-left: max(42px, calc((100% - 1600px) / 2));
+    padding-right: max(42px, calc((100% - 1600px) / 2));
+  }
+  :is(.content-page, .action-page, .verdict-page, .discussion-page, .vote-page, .private-dossier) > * {
+    break-inside: avoid;
+  }
+  :is(.content-page, .action-page, .verdict-page, .discussion-page, .vote-page, .private-dossier)
+    > :is(.eyebrow, .action-help, .field-label, .cfg-title, h1, h2) {
+    break-after: avoid;
+  }
+  :is(.content-page, .action-page, .verdict-page, .discussion-page, .vote-page, .private-dossier)
+    > :first-child {
+    margin-top: 0;
+  }
+  .action-page .action-banner {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .content-page .sticky-action {
+    column-span: all;
+  }
+
+  /* apertura dell'atto: testo grande al centro */
+  .round-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: max(42px, calc((100% - 900px) / 2));
+    padding-right: max(42px, calc((100% - 900px) / 2));
+  }
+
+  /* discussione: il timer e i testi restano centrati dentro le due colonne */
+  .discussion-page {
+    display: block;
+  }
+  .discussion-page > .timer-ring {
+    width: 13.4rem;
+    height: 13.4rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* schermate brevi di passaggio e voto pubblico: una sola colonna centrata */
+  .vote-page:not([class*="rc-"]) {
+    columns: auto;
+    padding-left: max(42px, calc((100% - 900px) / 2));
+    padding-right: max(42px, calc((100% - 900px) / 2));
+  }
+
+  /* schermate iniziali: titolo, racconto e spiegazione affiancati */
+  .hero-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.2fr);
+    grid-template-areas: "titolo racconto testo" "azioni racconto testo";
+    grid-template-rows: auto 1fr;
+    column-gap: 40px;
+    align-content: start;
+    padding: 48px max(42px, calc((100% - 1700px) / 2));
+  }
+  .hero-panel:not(:has(.hero-story)) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    grid-template-areas: "titolo testo" "azioni testo";
+  }
+  .hero-panel > * {
+    min-width: 0;
+    margin-top: 0;
+  }
+  .hero-panel > .title-logo {
+    grid-area: titolo;
+    margin-bottom: 28px;
+  }
+  .hero-panel > .hero-story {
+    grid-area: racconto;
+  }
+  .hero-panel > .hero-copy {
+    grid-area: testo;
+  }
+  .hero-panel > .hero-actions {
+    grid-area: azioni;
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
+  .promise-strip {
+    padding-left: max(42px, calc((100% - 1700px) / 2));
+    padding-right: max(42px, calc((100% - 1700px) / 2));
+  }
+
+  /* testata, logo e finestre */
+  .header-logo img {
+    height: 3.2rem;
+  }
+  .game-status {
+    font-size: 1rem;
+  }
+  .rules-modal {
+    width: min(92%, 1200px);
+  }
+  .title-logo img {
+    max-width: 100%;
+  }
+}

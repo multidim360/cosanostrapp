@@ -1,0 +1,166 @@
+/* Aggiunte successive: selettore arma v2, colori per ruolo, appunti testimone, pulsanti blu/oro */
+.sign-picker button {
+  min-height: 112px;
+  gap: 6px;
+  padding: 10px 4px;
+}
+.sign-picker button .sign-emoji {
+  font-size: 1.9rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+}
+.sign-picker.police button.selected {
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+}
+.sign-picker button .sign-emoji svg {
+  width: 42px;
+  height: 42px;
+  display: block;
+}
+.sign-picker button strong {
+  font-size: 0.64rem;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+.sign-picker button small {
+  font-size: 0.6rem;
+  line-height: 1.2;
+  text-align: center;
+  opacity: 0.75;
+  font-family: var(--font-condensed);
+}
+.reveal-list .reveal-out {
+  color: #aaa7a0;
+  background: #5e5c58;
+  border-color: #78756f;
+}
+.rc-mafia .choice-grid button.selected {
+  background: var(--red-dark);
+  border-color: var(--red-dark);
+}
+.rc-mafia .choice-grid button.selected > span {
+  color: var(--red-dark);
+}
+.rc-city .choice-grid button.selected {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.rc-city .choice-grid button.selected > span {
+  color: var(--ink);
+}
+.rc-law .choice-grid button.selected {
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+}
+.rc-law .choice-grid button.selected > span {
+  color: var(--blue-dark);
+}
+.rc-mafia .segmented button.active {
+  background: var(--red-dark);
+}
+.rc-law .segmented button.active {
+  background: var(--blue-dark);
+}
+.rc-mafia .abstain-action.selected {
+  background: var(--red-dark);
+  border-color: var(--red-dark);
+}
+.rc-law .abstain-action.selected {
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+}
+.segmented.has-icons button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 84px;
+  padding: 10px 4px;
+  font-size: 0.74rem;
+}
+.segmented .btn-ico {
+  display: flex;
+  height: 34px;
+}
+.segmented .btn-ico svg {
+  width: 34px;
+  height: 34px;
+  display: block;
+}
+.witness-note {
+  color: #f7ead6;
+  background: var(--ink);
+  box-shadow: 5px 5px 0 var(--gold);
+  border: 1px solid #ffffff2e;
+  border-left: 5px solid var(--gold);
+  margin: 0 0 26px;
+  padding: 19px 17px;
+  position: relative;
+  transform: rotate(0.5deg);
+}
+.witness-note span {
+  color: #d0ae6c;
+  font-family: var(--font-condensed);
+  letter-spacing: 0.14em;
+  margin-bottom: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: block;
+}
+.witness-note strong {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 400;
+  display: block;
+}
+.witness-note p {
+  color: #ffffffd0;
+  max-width: 440px;
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.witness-note p.witness-hint {
+  color: #ffffff80;
+  font-size: 0.78rem;
+}
+.sign-picker button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.primary-action.blue-action {
+  color: #fff8e9;
+  background: var(--blue);
+  border-color: var(--blue);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.primary-action.blue-action:hover:not(:disabled) {
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+  box-shadow: 7px 7px 0 var(--ink);
+  transform: translate(-2px, -2px);
+}
+.primary-action.gold-action {
+  color: var(--ink);
+  background: var(--gold);
+  border-color: var(--gold);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.primary-action.gold-action:hover:not(:disabled) {
+  background: #c9a45f;
+  border-color: #c9a45f;
+  box-shadow: 7px 7px 0 var(--ink);
+  transform: translate(-2px, -2px);
+}
+.primary-action.blue-action:disabled,
+.primary-action.gold-action:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+

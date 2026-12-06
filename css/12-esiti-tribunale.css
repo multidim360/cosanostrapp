@@ -1,0 +1,223 @@
+/* Esiti, bollettino, elenco giocatori, tribunale, timer, voto, note */
+.verdict-page {
+  padding-top: 42px;
+}
+.event-stack {
+  gap: 10px;
+  margin: 28px 0;
+  display: grid;
+}
+.event-row {
+  color: var(--ink);
+  border: 1px solid #201f1b42;
+  border-left: 4px solid var(--red);
+  background: #fffcf38c;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 11px;
+  padding: 15px 14px;
+  display: grid;
+}
+.event-row:nth-child(2n) {
+  border-left-color: var(--blue);
+}
+.event-row svg {
+  color: var(--red);
+  margin-top: 1px;
+}
+.event-row:nth-child(2n) svg {
+  color: var(--blue);
+}
+.event-row p {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.45;
+}
+.roster {
+  border-top: 1px dashed #201f1b52;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 22px 0 30px;
+  padding-top: 19px;
+  display: grid;
+}
+.roster-person {
+  background: #fffcf373;
+  border: 1px solid #201f1b2e;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 8px;
+  display: grid;
+}
+.roster-person > span {
+  color: #fff;
+  background: var(--blue-dark);
+  width: 34px;
+  height: 34px;
+  font-family: var(--font-condensed);
+  border-radius: 50%;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: grid;
+}
+.roster-person > div {
+  gap: 2px;
+  min-width: 0;
+  display: grid;
+}
+.roster-person strong {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.82rem;
+  overflow: hidden;
+}
+.roster-person small {
+  color: #665e51;
+  font-family: var(--font-condensed);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.67rem;
+}
+.roster-person.status-dead,
+.roster-person.status-prison {
+  opacity: 0.58;
+}
+.roster-person.status-dead > span {
+  background: #524c42;
+}
+.roster-person.status-prison > span {
+  background: var(--red-dark);
+}
+.discussion-page {
+  text-align: center;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  display: flex;
+}
+.discussion-page .eyebrow,
+.discussion-page h1,
+.discussion-page .discussion-prompt {
+  margin-left: auto;
+  margin-right: auto;
+}
+.timer-ring {
+  width: 214px;
+  height: 214px;
+  color: var(--blue-dark);
+  border: 8px double var(--blue);
+  background: #fffcf37a;
+  border-radius: 50%;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  margin: 32px auto 25px;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+  display: flex;
+}
+.timer-ring.urgent {
+  color: var(--red-dark);
+  border-color: var(--red);
+  animation: 1s ease-in-out infinite pulse-seal;
+}
+.timer-ring strong {
+  font-family: var(--font-condensed);
+  font-size: 3.6rem;
+  line-height: 0.95;
+}
+.timer-ring span {
+  font-family: var(--font-condensed);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.timer-actions {
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 10px;
+  margin-top: 30px;
+  display: grid;
+}
+.vote-page h1 {
+  margin-bottom: 25px;
+}
+.blackmail-note {
+  color: #f7ead6;
+  background: var(--red);
+  box-shadow: 5px 5px 0 var(--ink);
+  border: 1px solid #ffffff2e;
+  margin: 0 0 26px;
+  padding: 19px 17px;
+  position: relative;
+  transform: rotate(-0.6deg);
+}
+.blackmail-note:after {
+  content: "";
+  background: #ffffff29;
+  width: 52px;
+  height: 5px;
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  box-shadow: 0 -9px #ffffff1a;
+}
+.blackmail-note span {
+  color: #d0ae6c;
+  font-family: var(--font-condensed);
+  letter-spacing: 0.14em;
+  margin-bottom: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: block;
+}
+.blackmail-note strong {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 400;
+}
+.blackmail-note p {
+  color: #ffffffad;
+  max-width: 440px;
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+.mag-note {
+  color: var(--ink);
+  background: #e8eef7;
+  border: 1px solid #1f3a5f;
+  border-left: 6px solid #1f3a5f;
+  box-shadow: 5px 5px 0 var(--ink);
+  margin: 0 0 26px;
+  padding: 17px 17px;
+  position: relative;
+}
+.mag-note span {
+  color: #1f3a5f;
+  font-family: var(--font-condensed);
+  letter-spacing: 0.14em;
+  margin-bottom: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: block;
+}
+.mag-note strong {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.mag-note p {
+  opacity: 0.7;
+  max-width: 440px;
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
