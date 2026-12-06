@@ -3129,6 +3129,7 @@ function Ft() {
       if (!T || T.role !== `Boss` || bossAlone) return null;
       let cur = f[ctx === `vote` ? `bossMsgVote` : ctx === `elect` ? `bossMsgElect` : `bossMsgSecret`];
       return (0, j.jsxs)(`div`, {
+        className: `boss-actions`,
         style: { margin: `4px 0 18px`, display: `grid`, gap: `8px` },
         children: [
           (0, j.jsxs)(`button`, {
@@ -3410,7 +3411,7 @@ function Ft() {
       (0, j.jsxs)(j.Fragment, {
         children: [
           (0, j.jsx)(`p`, {
-            className: `action-help`,
+            className: `action-help susp-help`,
             children:
               e.role === `Boss` || e.role === `Mafioso`
                 ? X`Depistaggio: indica un nome per confondere il Tribunale, oppure scegli «${L(`mutu`)}». Per il Magistrato sarà un normale sospetto. Se almeno due giocatori scelgono lo stesso nome, emergerà pubblicamente senza rivelare chi lo ha segnalato.`
@@ -3749,7 +3750,9 @@ function Ft() {
                   ? X`La famiglia è numerosa: puoi indicare da 1 a ${slots} bersagli. Ognuno sarà affidato a un Mafioso diverso, che deciderà se attaccare o ricattare.`
                   : X`I Mafiosi riceveranno questo nome più avanti nello stesso giro e decideranno chi agisce e come.`,
             }),
-            ...Array.from({ length: slots }, (_, k) => {
+            (0, j.jsx)(`div`, {
+              className: `boss-targets`,
+              children: Array.from({ length: slots }, (_, k) => {
               let cur = ((f.ops || [])[k] || cnOp()).t,
                 taken = (f.ops || []).filter((o, z) => z !== k && o.t != null).map((o) => o.t),
                 list = e2.filter((x) => x.id !== f.recruitId && !taken.includes(x.id));
@@ -3768,6 +3771,7 @@ function Ft() {
                 },
                 `tg${k}`,
               );
+            }),
             }),
             bossAlone &&
               ((b) =>
@@ -4544,7 +4548,7 @@ function Ft() {
       if (!u) return we(`azione`);
       if (!T) return null;
       return (0, j.jsxs)(`main`, {
-        className: `action-page page-enter ${rc(T)}`,
+        className: `action-page page-enter ${rc(T)}${T.role === `Boss` && !bossAlone && cnSlots(oe) > 1 ? ` boss-multi` : ``}`,
         children: [
           (0, j.jsxs)(`p`, { className: `eyebrow`, children: [X`AZIONE SEGRETA · `, T.name] }),
           (0, j.jsx)(`button`, {

@@ -37,6 +37,7 @@ function It({
 function Dq({ q, a, b, mode, onA, onB, players, selected, onSelect, listLabel, tags }) {
   let bs = { padding: `10px 8px`, lineHeight: 1.2, fontSize: `.8rem` };
   return (0, j.jsxs)(`div`, {
+    className: `dq-block`,
     style: { margin: `6px 0 24px` },
     children: [
       (0, j.jsx)(`p`, {
