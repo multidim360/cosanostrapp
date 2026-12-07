@@ -1,0 +1,204 @@
+/* Fine partita e finestre modali (regole, riepilogo, conferme) */
+.game-over {
+  min-height: calc(100svh - 74px);
+  padding: 48px 24px max(46px, calc(env(safe-area-inset-bottom) + 32px));
+  color: #fff7e8;
+  text-align: center;
+  background: var(--red-dark);
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+.game-over.law-wins {
+  background: var(--blue-dark);
+}
+.game-over .eyebrow {
+  color: #d6bc84;
+}
+.game-over.stalemate {
+  background: #2b2a26;
+}
+.game-over .extra-rule {
+  width: 100%;
+  max-width: 520px;
+  height: 6px;
+  margin: 12px 0;
+  border-top: 2px solid #d6bc84;
+  border-bottom: 1px solid #d6bc84;
+}
+.game-over .extra-lines {
+  gap: 8px;
+  max-width: 520px;
+  margin: 22px 0 6px;
+  display: grid;
+}
+.game-over .extra-lines p {
+  color: #fff7e8;
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  margin: 0;
+  font-size: clamp(1.15rem, 4.6vw, 1.5rem);
+  font-style: italic;
+  line-height: 1.25;
+}
+.game-over .extra-detail {
+  color: #ffffff90;
+  max-width: 500px;
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+.game-over > svg {
+  color: #d6bc84;
+  margin: 10px 0 22px;
+}
+.game-over h1 {
+  max-width: 600px;
+  font-family: var(--font-display);
+  letter-spacing: -0.045em;
+  margin: 0;
+  font-size: clamp(2.8rem, 12vw, 5.1rem);
+  font-weight: 400;
+  line-height: 0.93;
+}
+.game-over > p:not(.eyebrow) {
+  color: #ffffffb0;
+  max-width: 500px;
+  margin: 19px 0 0;
+  line-height: 1.5;
+}
+.reveal-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  width: 100%;
+  max-width: 520px;
+  margin: 28px 0;
+  display: grid;
+}
+.reveal-list div {
+  text-align: left;
+  background: #ffffff14;
+  border: 1px solid #ffffff2b;
+  gap: 3px;
+  min-width: 0;
+  padding: 10px;
+  display: grid;
+}
+.reveal-list span {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.83rem;
+  overflow: hidden;
+}
+.reveal-list strong {
+  color: inherit;
+  font-family: var(--font-condensed);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+}
+.reveal-list .reveal-mafia {
+  color: #fff7e8;
+  background: #7e1f1b;
+  border-color: #d99a8f;
+}
+.reveal-list .reveal-law {
+  color: #fff;
+  background: #173d63;
+  border-color: #91b7dc;
+}
+.reveal-list .reveal-city {
+  color: #27231d;
+  background: #f3e5c4;
+  border-color: #caae70;
+}
+.modal-backdrop {
+  z-index: 100;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  background: #080807bf;
+  place-items: end center;
+  padding-top: 24px;
+  animation: 0.18s both fade-in;
+  display: grid;
+  position: fixed;
+  inset: 0;
+}
+.rules-modal {
+  width: min(100%, 760px);
+  max-height: calc(100svh - 24px);
+  padding: 28px 20px max(28px, calc(env(safe-area-inset-bottom) + 18px));
+  color: var(--ink);
+  background-color: var(--paper-bright);
+  border-top: 5px solid var(--red);
+  background-image: linear-gradient(#463c2b0b 1px, #0000 1px);
+  background-size: 100% 22px;
+  border-radius: 7px 7px 0 0;
+  animation: 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both drawer-up;
+  overflow-y: auto;
+  box-shadow: 0 -15px 50px #00000059;
+}
+.modal-head {
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  display: flex;
+}
+.modal-head h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.04em;
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 400;
+}
+.modal-head button {
+  width: 44px;
+  height: 44px;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  background: 0 0;
+  flex: none;
+  place-items: center;
+  font-size: 1.8rem;
+  line-height: 1;
+  display: grid;
+}
+.modal-head button:hover {
+  color: #fff;
+  background: var(--ink);
+}
+.rules-modal ol {
+  counter-reset: rules;
+  gap: 0;
+  margin: 25px 0 28px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+}
+.rules-modal li {
+  counter-increment: rules;
+  border-bottom: 1px dashed #201f1b47;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 4px 11px;
+  padding: 14px 0;
+  display: grid;
+}
+.rules-modal li:before {
+  content: counter(rules, decimal-leading-zero);
+  color: var(--red);
+  font-family: var(--font-condensed);
+  grid-row: 1 / span 2;
+  font-weight: 700;
+}
+.rules-modal li strong {
+  font-size: 0.92rem;
+}
+.rules-modal li span {
+  color: #625a4c;
+  font-size: 0.84rem;
+  line-height: 1.43;
+}
+
