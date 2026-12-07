@@ -1,0 +1,144 @@
+/* Animazioni e adattamento ai diversi schermi */
+@keyframes paper-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes drawer-up {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes pulse-seal {
+  0%,
+  to {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.025);
+  }
+}
+@media (min-width: 620px) {
+  .app-header {
+    padding-left: 34px;
+    padding-right: 34px;
+  }
+  .hero-panel {
+    padding: 84px 42px 58px;
+  }
+  .hero-actions {
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .promise-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 12px 42px 36px;
+  }
+  .promise-strip > div {
+    border-bottom: 0;
+    border-right: 1px dashed #201f1b42;
+    grid-template-columns: 28px minmax(0, 1fr);
+    padding: 17px 16px;
+  }
+  .promise-strip > div:first-child {
+    padding-left: 0;
+  }
+  .promise-strip > div:last-child {
+    border-right: 0;
+    padding-right: 0;
+  }
+  .content-page,
+  .round-page,
+  .action-page,
+  .verdict-page,
+  .discussion-page,
+  .vote-page {
+    padding-left: 42px;
+    padding-right: 42px;
+  }
+  .name-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .action-banner {
+    margin-left: -42px;
+    margin-right: -42px;
+    padding-left: 42px;
+    padding-right: 42px;
+  }
+  .choice-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .roster {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .rules-modal {
+    padding-left: 42px;
+    padding-right: 42px;
+  }
+}
+@media (max-width: 380px) {
+  .app-header {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  .hero-panel {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .content-page,
+  .round-page,
+  .action-page,
+  .verdict-page,
+  .discussion-page,
+  .vote-page {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  .name-grid {
+    grid-template-columns: 1fr;
+  }
+  .action-banner {
+    margin-left: -15px;
+    margin-right: -15px;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  .choice-grid,
+  .timer-actions {
+    grid-template-columns: 1fr;
+  }
+  .sign-picker button {
+    min-height: 86px;
+  }
+  .sign-picker button strong {
+    font-size: 0.68rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  :before,
+  :after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+

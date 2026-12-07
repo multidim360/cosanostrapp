@@ -1,0 +1,30 @@
+/* Introduzione alla partita */
+.intro-phases {
+  gap: 10px;
+  margin: 22px 0;
+  display: grid;
+}
+.intro-phase {
+  background: #fffcf38a;
+  border-left: 5px solid var(--ink);
+  padding: 12px 14px;
+}
+.intro-phase.mafia {
+  border-left-color: var(--red);
+}
+.intro-phase.law {
+  border-left-color: var(--blue);
+}
+.intro-phase strong {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+  font-size: 1.3rem;
+  font-weight: 400;
+  display: block;
+}
+.intro-phase span {
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+

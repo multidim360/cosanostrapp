@@ -1,0 +1,236 @@
+/* Scelta del numero di giocatori e dei bersagli */
+.segmented.player-count {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 8px 0 0;
+}
+.roles-summary {
+  margin: 8px 0 4px;
+}
+.segmented.target-pick {
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+}
+@media (min-width: 700px) {
+  .segmented.player-count {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+}
+.sign-picker:not(.police) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.sign-picker.police.with-extra {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 700px) {
+  .sign-picker.police.with-extra {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+/* icone delle difese gia' attive sulla persona */
+.choice-grid button {
+  position: relative;
+}
+.choice-badges {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  gap: 4px;
+  background: transparent !important;
+  width: auto !important;
+  height: auto !important;
+}
+.choice-badges i {
+  font-style: normal;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--gold, #c9a45c);
+  color: #1a1a1a;
+  font-size: 15px;
+  line-height: 1;
+}
+.choice-badges i svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+/* Nome di chi ha il telefono in mano */
+.game-holder {
+  display: inline-block;
+  margin-left: 0.9em;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: rgba(224, 185, 104, 0.18);
+  color: var(--gold, #e0b968);
+  white-space: nowrap;
+}
+.game-holder strong {
+  color: inherit;
+  font-weight: 800;
+}
+.setup-count {
+  break-inside: avoid;
+}
+/* configurazione: tre colonne esplicite su schermi grandi in orizzontale */
+@media (min-width: 900px) and (min-height: 500px) and (orientation: landscape) {
+  .app-shell > main.setup-page,
+  main.setup-page {
+    columns: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    column-gap: 40px;
+  }
+  .setup-page .setup-col {
+    min-width: 0;
+  }
+  .setup-page .sticky-action {
+    grid-column: 1 / -1;
+  }
+}
+/* Boss con piu' bersagli (schermi grandi): due colonne. Sinistra: info e bersagli. Destra: depistaggio, messaggio, avanti */
+@media (min-width: 900px) and (min-height: 500px) and (orientation: landscape) {
+  main.boss-multi {
+    columns: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row dense;
+    align-content: start;
+    align-items: start;
+    column-gap: 48px;
+  }
+  main.boss-multi > * {
+    grid-column: 1;
+  }
+  main.boss-multi > .dq-block {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    margin-top: 0;
+  }
+  main.boss-multi > .boss-actions {
+    grid-column: 2;
+    grid-row: 5;
+  }
+  main.boss-multi > .dark-action {
+    grid-column: 2;
+    grid-row: 6;
+  }
+}
+.maf-ops { display: contents; }
+/* Mafioso (schermi grandi): a sinistra info e depistaggio, a destra bersagli, armi e avanti */
+@media (min-width: 900px) and (min-height: 500px) and (orientation: landscape) {
+  main.maf-2col {
+    columns: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row dense;
+    align-content: start;
+    align-items: start;
+    column-gap: 48px;
+  }
+  main.maf-2col > * { grid-column: 1; }
+  main.maf-2col > .maf-ops { display: block; grid-column: 2; grid-row: 1 / span 5; }
+  main.maf-2col > .maf-ops > :first-child { margin-top: 0; }
+  main.maf-2col > .dark-action { grid-column: 2; grid-row: 6; }
+}
+/* Cittadino testimone oculare (schermi grandi): a sinistra il testimone e la soffiata, a destra sospetto e avanti */
+@media (min-width: 900px) and (min-height: 500px) and (orientation: landscape) {
+  main.cit-2col {
+    columns: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row dense;
+    align-content: start;
+    align-items: start;
+    column-gap: 48px;
+  }
+  main.cit-2col > * { grid-column: 1; }
+  main.cit-2col > .witness-note { grid-row: 3 / span 2; }
+  main.cit-2col > .action-banner { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+  main.cit-2col > .susp-help { grid-column: 2; grid-row: 3; margin-top: 0; }
+  main.cit-2col > .dq-block { grid-column: 2; grid-row: 4; margin-top: 0; }
+  main.cit-2col > .dark-action { grid-column: 2; grid-row: 5; }
+}
+.mag-left, .mag-right { display: contents; }
+/* Magistrato (schermi grandi): a sinistra dossier e suggerimento perquisizione, a destra Polizia e avanti */
+@media (min-width: 900px) and (min-height: 500px) and (orientation: landscape) {
+  main.mag-2col {
+    columns: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row dense;
+    align-content: start;
+    align-items: start;
+    column-gap: 48px;
+  }
+  main.mag-2col > * { grid-column: 1; }
+  main.mag-2col > .secret-result { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+  main.mag-2col > .mag-left { display: block; grid-column: 1; }
+  main.mag-2col > .mag-right { display: block; grid-column: 2; grid-row: 3 / span 2; }
+  main.mag-2col > .dark-action { grid-column: 2; grid-row: 5; }
+}
+.secondary-action.share-on { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+.dq-block .susp-help { margin: 0 0 14px; }
+
+.segmented.police-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.segmented.police-options button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; min-height: 76px; font-size: 0.8rem; letter-spacing: 0.02em; min-width: 0; overflow-wrap: anywhere; }
+.segmented.police-options .btn-ico svg { width: 30px; height: 30px; }
+
+/* Scelta del proprio nome a tasti (votazione) */
+.name-buttons {
+  border: 0;
+  min-width: 0;
+  margin: 6px 0 18px;
+  padding: 0;
+}
+.name-buttons legend {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 0;
+  font-family: var(--font-condensed);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.name-buttons-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.name-buttons-grid button {
+  min-width: 0;
+  min-height: 54px;
+  padding: 8px 10px;
+  color: var(--ink);
+  text-align: center;
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: #fffcf38a;
+  border: 1px solid #201f1b5c;
+  border-radius: 1px;
+}
+.name-buttons-grid button:hover {
+  background: var(--paper-bright);
+  border-color: var(--ink);
+}
+.name-buttons-grid button.selected {
+  color: #fff;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+@media (min-width: 620px) {
+  .name-buttons-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 900px) {
+  .name-buttons-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
