@@ -30,7 +30,18 @@ var cnCaseTable = [
   [`G`, `C3`, `P`, `B`, `M1`, `C2*`, `C1`, `M2`],
   [`B`, `G`, `M2`, `C3*`, `P`, `C1`, `M1`, `C2`],
 ];
-var CN_CFG0 = { justice: `all`, mafia: `majority`, newPolice: !0, newBoss: !0 };
+var CN_CFG0 = { justice: `all`, mafia: `majority`, newPolice: !0, newBoss: !0, acts: 6, hearing: 5 };
+// Atti di gioco: da 4 a 8. Fino a 8 giocatori il massimo e' 6, da 9 giocatori il minimo e' 6.
+function cnActsOk(k, nPlayers) {
+  return Number.isInteger(k) && k >= 4 && k <= 8 && (nPlayers <= 8 ? k <= 6 : k >= 6);
+}
+function cnActs(c, nPlayers) {
+  return c && cnActsOk(c.acts, nPlayers) ? c.acts : 6;
+}
+// Durata dell'udienza pubblica in minuti: da 3 a 7 (default 5)
+function cnHearing(c) {
+  return c && Number.isInteger(c.hearing) && c.hearing >= 3 && c.hearing <= 7 ? c.hearing : 5;
+}
 function cnCfgClean(c) {
   c = c && typeof c === `object` ? c : {};
   return {
@@ -38,6 +49,8 @@ function cnCfgClean(c) {
     mafia: c.mafia === `elect` ? `elect` : `majority`,
     newPolice: c.newPolice !== !1,
     newBoss: c.newBoss !== !1,
+    acts: Number.isInteger(c.acts) && c.acts >= 4 && c.acts <= 8 ? c.acts : 6,
+    hearing: cnHearing(c),
   };
 }
 function cnShuffle(list) {

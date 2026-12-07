@@ -62,6 +62,8 @@ var kt = CN_NAMES.it;
 var MS = [`rivoltella`, `tritolo`, `veleno`, `incendio`];
 var PS = [`giubbotto`, `cane`, `pattugliamento`];
 var ICO = {
+  difesa: `<svg viewBox="0 0 48 48" width="34" height="34" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M24 4 7 10v12c0 10.500 7.200 18.500 17 22 9.800-3.500 17-11.500 17-22V10L24 4zm0 6.200 11 3.900V22c0 7.300-4.700 13-11 15.800C17.700 35 13 29.300 13 22v-7.900l11-3.900z"/></svg>`,
+  perquisizione: `<svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="4.500" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="12"/><path d="m29 29 13 13"/></svg>`,
   attacco: `<svg viewBox="0 0 48 48" width="34" height="34" fill="currentColor" fill-rule="evenodd" xmlns="http://www.w3.org/2000/svg"><path d="M24 6a18 18 0 1 0 0 36a18 18 0 0 0 0-36zm0 5a13 13 0 1 1 0 26a13 13 0 0 1 0-26zm0 9.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7z"/><path fill-rule="nonzero" d="M22 1.5h4V14h-4zM22 34h4v12.500h-4zM1.500 22H14v4H1.500zM34 22h12.500v4H34z"/></svg>`,
   ricatto: `<svg viewBox="0 0 48 48" width="34" height="34" fill="currentColor" fill-rule="evenodd" xmlns="http://www.w3.org/2000/svg"><path d="M5 11h38a2 2 0 0 1 2 2v22a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V13a2 2 0 0 1 2-2zM7 15.800V17l17 12.500L41 17v-1.200L24 28z"/><path fill-rule="nonzero" d="M4 14.500l20 14.500l20-14.500v3L24 32 4 17.500z" fill-opacity="0"/></svg>`,
   astensione: `<svg viewBox="0 0 48 48" width="34" height="34" fill="currentColor" fill-rule="evenodd" xmlns="http://www.w3.org/2000/svg"><g fill-rule="nonzero"><rect x="13" y="8" width="5.500" height="22" rx="2.750"/><rect x="19.700" y="4" width="5.500" height="26" rx="2.750"/><rect x="26.400" y="7" width="5.500" height="23" rx="2.750"/><rect x="33" y="12" width="5.500" height="18" rx="2.750"/><rect x="10" y="24" width="31" height="19" rx="9"/><rect x="3.500" y="21.500" width="5.500" height="16" rx="2.750" transform="rotate(-32 6 29.500)"/></g></svg>`,
@@ -75,6 +77,7 @@ var SG = {
     `Conflitto a fuoco`,
   ],
   tritolo: [`💣`, `Tritolo`, `Attentato esplosivo`],
+  ricatto: [`✉️`, `Ricatto`, `Minaccia`],
   incendio: [`🔥`, `Incendio`, `Rogo doloso`],
   veleno: [`☠️`, `Veleno`, `Avvelenamento alimentare`],
   giubbotto: [
@@ -124,6 +127,7 @@ var jt = {
 var Mt = () => ({
   ops: [],
   searchBy: null,
+  bossShare: false,
   searchId: null,
   mafiaPick: {},
   police: {},
@@ -138,6 +142,7 @@ var Mt = () => ({
   witnessTipLate: false,
   mafiaJoin: {},
   policeSuggestionId: null,
+  searchSuggestionId: null,
   suspicions: {},
   susYes: {},
   investigationTargetId: null,

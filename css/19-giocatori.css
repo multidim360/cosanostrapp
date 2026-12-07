@@ -91,40 +91,90 @@
     grid-column: 1 / -1;
   }
 }
-/* Boss con piu' bersagli (schermi grandi): bersagli e bottoni a destra, depistaggio al centro */
+/* Boss con piu' bersagli (schermi grandi): due colonne. Sinistra: info e bersagli. Destra: depistaggio, messaggio, avanti */
 @media (min-width: 900px) and (min-height: 500px) and (orientation: landscape) {
   main.boss-multi {
     columns: auto;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-flow: row dense;
     align-content: start;
-    column-gap: 40px;
+    align-items: start;
+    column-gap: 48px;
   }
   main.boss-multi > * {
     grid-column: 1;
   }
-  /* le colonne centrale e destra occupano piu' righe, cosi' la colonna sinistra non si allarga */
-  main.boss-multi > .susp-help {
-    grid-column: 2;
-    grid-row: 1 / span 3;
-    margin-top: 0;
-  }
   main.boss-multi > .dq-block {
     grid-column: 2;
-    grid-row: 4 / span 2;
+    grid-row: 1 / span 4;
     margin-top: 0;
   }
-  main.boss-multi > .boss-targets {
-    grid-column: 3;
-    grid-row: 1 / span 4;
-  }
   main.boss-multi > .boss-actions {
-    grid-column: 3;
+    grid-column: 2;
     grid-row: 5;
   }
   main.boss-multi > .dark-action {
-    grid-column: 3;
+    grid-column: 2;
     grid-row: 6;
   }
 }
+.maf-ops { display: contents; }
+/* Mafioso (schermi grandi): a sinistra info e depistaggio, a destra bersagli, armi e avanti */
+@media (min-width: 900px) and (min-height: 500px) and (orientation: landscape) {
+  main.maf-2col {
+    columns: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row dense;
+    align-content: start;
+    align-items: start;
+    column-gap: 48px;
+  }
+  main.maf-2col > * { grid-column: 1; }
+  main.maf-2col > .maf-ops { display: block; grid-column: 2; grid-row: 1 / span 5; }
+  main.maf-2col > .maf-ops > :first-child { margin-top: 0; }
+  main.maf-2col > .dark-action { grid-column: 2; grid-row: 6; }
+}
+/* Cittadino testimone oculare (schermi grandi): a sinistra il testimone e la soffiata, a destra sospetto e avanti */
+@media (min-width: 900px) and (min-height: 500px) and (orientation: landscape) {
+  main.cit-2col {
+    columns: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row dense;
+    align-content: start;
+    align-items: start;
+    column-gap: 48px;
+  }
+  main.cit-2col > * { grid-column: 1; }
+  main.cit-2col > .witness-note { grid-row: 3 / span 2; }
+  main.cit-2col > .action-banner { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+  main.cit-2col > .susp-help { grid-column: 2; grid-row: 3; margin-top: 0; }
+  main.cit-2col > .dq-block { grid-column: 2; grid-row: 4; margin-top: 0; }
+  main.cit-2col > .dark-action { grid-column: 2; grid-row: 5; }
+}
+.mag-left, .mag-right { display: contents; }
+/* Magistrato (schermi grandi): a sinistra dossier e suggerimento perquisizione, a destra Polizia e avanti */
+@media (min-width: 900px) and (min-height: 500px) and (orientation: landscape) {
+  main.mag-2col {
+    columns: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row dense;
+    align-content: start;
+    align-items: start;
+    column-gap: 48px;
+  }
+  main.mag-2col > * { grid-column: 1; }
+  main.mag-2col > .secret-result { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+  main.mag-2col > .mag-left { display: block; grid-column: 1; }
+  main.mag-2col > .mag-right { display: block; grid-column: 2; grid-row: 3 / span 2; }
+  main.mag-2col > .dark-action { grid-column: 2; grid-row: 5; }
+}
+.secondary-action.share-on { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+.dq-block .susp-help { margin: 0 0 14px; }
+
+.segmented.police-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.segmented.police-options button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; min-height: 76px; font-size: 0.8rem; letter-spacing: 0.02em; min-width: 0; overflow-wrap: anywhere; }
+.segmented.police-options .btn-ico svg { width: 30px; height: 30px; }

@@ -22,6 +22,8 @@ function Ft() {
     [n, r] = (0, v.useState)(() => (CN_NAMES[cnLang()] || kt).slice(0, 8)),
     [magMode, setMagMode] = (0, v.useState)(`random`),
     [magPick, setMagPick] = (0, v.useState)(null),
+    [tribOpen, setTribOpen] = (0, v.useState)(null),
+    [logOpen, setLogOpen] = (0, v.useState)(null),
     [i, a] = (0, v.useState)([]),
     [o, s] = (0, v.useState)(1),
     [playMs, setPlayMs] = (0, v.useState)(0),
@@ -226,6 +228,17 @@ function Ft() {
               : e === `magistrateReview` || e === `policeElectionPass`
                 ? oe.find((e) => e.id === magistrateId)
                 : void 0;
+  window.__cnMe = T ? T.id : null;
+  // Sospetto / depistaggio: di default e' selezionato «Non so nulla» / «Meglio tacere»
+  (0, v.useEffect)(() => {
+    if (e !== `secretPass` || !T || T.id === magistrateId) return;
+    if (f.suspicions[T.id] !== void 0 || (f.susYes || {})[T.id] !== void 0) return;
+    p((n) => ({
+      ...n,
+      suspicions: { ...n.suspicions, [T.id]: null },
+      susYes: { ...(n.susYes || {}), [T.id]: !1 },
+    }));
+  }, [e, T && T.id, f.suspicions, f.susYes]);
   ((0, v.useEffect)(() => {
     if (e !== `discussion` || !te || S <= 0) return;
     let t = window.setInterval(() => C((e) => e - 1), 1e3);
@@ -652,6 +665,7 @@ function Ft() {
       ),
     policeInfo = (nf, polId) => {
       let own = (nf.police || {})[polId] || {},
+        mode = own.mode ?? null,
         count = Math.max(1, officers(nf).length),
         max = count > 1 ? 1 : 2,
         mg = oe.find((x) => x.id === magistrateId && x.id !== polId),
@@ -664,9 +678,11 @@ function Ft() {
       (mg && add(mg.id, `mag`),
         mg ? add(nf.policeSuggestionId, `sug`) : add(own.free, `free`),
         add(nf.witnessTipLate ? null : nf.witnessTipId, `tip`));
-      let need = Math.min(max, cands.length),
+      let need = mode === `difesa` ? Math.min(max, cands.length) : 0,
         sel =
-          cands.length <= max
+          mode !== `difesa`
+            ? []
+            : cands.length <= max
             ? cands.map((c) => c.id)
             : (own.sel || []).filter((id) => cands.some((c) => c.id === id)).slice(0, max),
         // difese gia' scelte stanotte dai colleghi
@@ -683,7 +699,7 @@ function Ft() {
           ...sel.filter((x) => x !== id).map((x) => signs[x]),
         ],
         signOk = (id) => signs[id] != null && !mates.some((m) => m.id === id && m.sign === signs[id]);
-      return { mg, cands, sel, need, max, count, mates, signs, off, signOk, free: own.free ?? null };
+      return { mg, cands, sel, need, max, count, mates, signs, off, signOk, mode, free: own.free ?? null };
     },
     policeReady = (pi) => pi.sel.length === pi.need && pi.sel.every(pi.signOk),
     // ══════ MAFIA: stato delle scelte di un Mafioso ══════
@@ -731,13 +747,17 @@ function Ft() {
                 ? !0
                 : st.free.length
                   ? f.mafiaAbstentions[t.id] === !0
-                  : !st.joinable.length || st.jv === !1;
+                  : !st.joinable.length || st.jv === !1 || f.mafiaAbstentions[t.id] === !0;
           }
           return mo && magOk && susOk;
         }
         return t.role === `Poliziotto`
-          ? ((pi) => (pi.mg || pi.free !== null) && policeReady(pi))(policeInfo(f, t.id)) &&
-              (f.searchBy !== t.id || f.searchId !== null) &&
+          ? ((pi) =>
+              pi.mode === `nessuna` ||
+              (pi.mode === `perq` && f.searchBy === t.id && f.searchId !== null) ||
+              (pi.mode === `difesa` && (pi.mg || pi.free !== null) && policeReady(pi)))(
+              policeInfo(f, t.id),
+            ) &&
               magOk &&
               susOk
           : (t.id === magistrateId || f.suspicions[t.id] !== void 0) && magOk;
@@ -1294,7 +1314,7 @@ function Ft() {
     // ══════ TRIBUNALE, VOTO ED ELEZIONI ══════
     startDiscussion = () => {
       let mg = oe.some((z) => z.id === magistrateId);
-      (C(300),
+      (C(cnHearing(cfg) * 60),
         ne(!mg),
         setDiscReady(!mg),
         setMagSug(void 0),
@@ -1338,7 +1358,7 @@ function Ft() {
         n = t.filter((e) => e.role === `Boss` || e.role === `Mafioso`).length,
         r = t.length - n;
       if (cfg.mafia === `majority` && n > 0 && n > r) return `Mafia`;
-      return o >= 6 ? `Stallo` : null;
+      return o >= cnActs(cfg, e.length) ? `Stallo` : null;
     },
     ve = (e) => {
       setVoteHistory((vh) => [...vh.filter((z) => z.round !== o), { round: o, votes: { ...e } }]);
@@ -1352,7 +1372,7 @@ function Ft() {
       r.length === 0
         ? s.push(X`La Giuria si è astenuta: nessun arresto.`)
         : r.length > 1 && r[0][1] === r[1][1]
-          ? s.push(X`Il voto è finito in parità: nessun arresto in questo turno.`)
+          ? s.push(X`Il voto è finito in parità: nessun arresto in questo atto.`)
           : ((cc = Number(r[0][0])),
             s.push(X`${ce(cc)} è stato mandato in prigione con ${r[0][1]} voti.`));
       let u = i.map((e) => (e.id === cc ? { ...e, status: `prison` } : { ...e })),
@@ -1557,6 +1577,7 @@ function Ft() {
           gameOver: X`Fine partita`,
         },
         // chi ha il telefono in mano in questo momento
+        pubRecap = !cnOffer && resumeRecap && e !== `welcome` && e !== `setup`,
         holder =
           e === `discussion`
             ? hearing.gate && [`hand`, `msg`, `recap`].includes(hearing.gate) && hearing.targetId != null
@@ -1576,11 +1597,11 @@ function Ft() {
             className: `game-status`,
             children: [
               X`Atto ${o} - ${PH[e] || e} - ${oe.length} in gioco`,
-              holder &&
+              (holder || pubRecap) &&
                 (0, j.jsxs)(`span`, {
                   className: `game-holder`,
                   key: `holder`,
-                  children: (0, j.jsx)(`strong`, { children: holder.name }),
+                  children: (0, j.jsx)(`strong`, { children: pubRecap ? X`Schermata pubblica` : holder.name }),
                 }),
             ],
           }),
@@ -1614,7 +1635,7 @@ function Ft() {
               (0, j.jsx)(`p`, {
                 className: `hero-story`,
                 style: { whiteSpace: `pre-line` },
-                children: X`Benvenuti o bentornati in Sicilia. In questa città pochi sanno davvero se chi mente lo fa per mestiere o perché ha paura delle conseguenze di ciò che dirà. C'è poi chi, da buon siciliano, continua a dire «Nun sacciu nenti». Vesti i panni del Magistrato che conduce le indagini o quelli del Boss che nell'ombra muove i suoi scagnozzi.\nTrionferà la giustizia o la città si piegherà ai ricatti della Mafia?\nChe il migliore dica: «Questa partita è stata 'Cosa Nostra!'»`,
+                children: X`Benvenuti o bentornati in Sicilia. In questa città pochi sanno davvero se chi mente lo fa per mestiere o perché ha paura delle conseguenze di ciò che dirà. C'è poi chi, da buon siciliano, continua a dire "Nun sacciu nenti". Vesti i panni del Magistrato che conduce le indagini o quelli del Boss che nell'ombra dice ai suoi "picciotti" cosa devono fare.\nTrionferà la giustizia o la città si piegherà ai ricatti della Mafia?\nChe il migliore dica: «Questa partita è "Cosa..Nostra" !»`,
               }),
               (0, j.jsxs)(`p`, {
                 className: `hero-copy`,
@@ -1919,6 +1940,48 @@ function Ft() {
                   ],
                 },
                 t,
+              ),
+            ),
+          }),
+          (0, j.jsx)(`h2`, { className: `cfg-title`, style: { marginTop: `26px` }, children: X`Tempistiche della partita` }),
+          (0, j.jsx)(`p`, { className: `field-label`, children: X`Numero atti di gioco` }),
+          (0, j.jsx)(`div`, {
+            className: `segmented`,
+            role: `group`,
+            "aria-label": X`Numero atti di gioco`,
+            style: { gridTemplateColumns: `repeat(5,minmax(0,1fr))`, marginTop: `6px` },
+            children: [4, 5, 6, 7, 8].map((k) =>
+              (0, j.jsx)(
+                `button`,
+                {
+                  type: `button`,
+                  className: cnActs(cfg, n.length) === k ? `active` : ``,
+                  "aria-pressed": cnActs(cfg, n.length) === k,
+                  disabled: !cnActsOk(k, n.length),
+                  onClick: () => setCfg((c) => ({ ...c, acts: k })),
+                  children: k,
+                },
+                k,
+              ),
+            ),
+          }),
+          (0, j.jsx)(`p`, { className: `field-label`, children: X`Durata udienza pubblica (minuti)` }),
+          (0, j.jsx)(`div`, {
+            className: `segmented`,
+            role: `group`,
+            "aria-label": X`Durata udienza pubblica (minuti)`,
+            style: { gridTemplateColumns: `repeat(5,minmax(0,1fr))`, marginTop: `6px` },
+            children: [3, 4, 5, 6, 7].map((k) =>
+              (0, j.jsx)(
+                `button`,
+                {
+                  type: `button`,
+                  className: cnHearing(cfg) === k ? `active` : ``,
+                  "aria-pressed": cnHearing(cfg) === k,
+                  onClick: () => setCfg((c) => ({ ...c, hearing: k })),
+                  children: k,
+                },
+                k,
               ),
             ),
           }),
@@ -2288,7 +2351,7 @@ function Ft() {
           : X`Hai notato qualcosa di strano`;
     },
     dossierLine = (x) =>
-      X`Turno ${x.round} · ${x.targetName}${x.kind === `volontario` ? X` (si è offerto volontario)` : x.kind === `interrogato` ? (x.bonus ? X` (interrogato perché citato in una testimonianza)` : X` (interrogato)`) : ``}: ${x.result}${x.cred ? (x.cred === `facolta` ? X` Si è avvalso della facoltà di non rispondere.` : X` Testimonianza ${x.cred === `veritiera` ? TT(`veritiera`) : TT(`discutibile`)}.`) : ``}${x.names && x.names.length ? X` Nomi citati: ${x.names.map((z) => ce(z)).join(`, `)}.` : ``}${searchRow(x)}`,
+      X`Atto ${x.round} · ${x.targetName}${x.kind === `volontario` ? X` (si è offerto volontario)` : x.kind === `interrogato` ? (x.bonus ? X` (interrogato perché citato in una testimonianza)` : X` (interrogato)`) : ``}: ${x.result}${x.cred ? (x.cred === `facolta` ? X` Si è avvalso della facoltà di non rispondere.` : X` Testimonianza ${x.cred === `veritiera` ? TT(`veritiera`) : TT(`discutibile`)}.`) : ``}${x.names && x.names.length ? X` Nomi citati: ${x.names.map((z) => ce(z)).join(`, `)}.` : ``}${searchRow(x)}`,
     evText = (s) =>
       s.kind === `weapon`
         ? SG[s.sign][1]
@@ -2298,6 +2361,15 @@ function Ft() {
     searchRow = (x) => (x.search ? X` Perquisizione (Atto ${x.search.round}): prove incriminanti: ${evText(x.search)}.` : ``),
     dossierRowText = (x) =>
       X`${x.targetName}${x.kind === `volontario` ? X` (si è offerto volontario)` : x.kind === `interrogato` ? (x.bonus ? X` (interrogato perché citato in una testimonianza)` : X` (interrogato)`) : ``}: ${x.result}${x.cred ? (x.cred === `facolta` ? X` Si è avvalso della facoltà di non rispondere.` : X` Testimonianza ${x.cred === `veritiera` ? TT(`veritiera`) : TT(`discutibile`)}.`) : ``}${x.names && x.names.length ? X` Nomi citati: ${x.names.map((z) => ce(z)).join(`, `)}.` : ``}${searchRow(x)}`,
+    // registro pubblico del tribunale: «Atto N: testo» (anche per salvataggi che dicevano «Turno N»)
+    logParse = (z) => {
+      let m = /^(\S+) (\d+):\s*([\s\S]*)$/.exec(z);
+      return m ? { n: Number(m[2]), t: m[3] } : { n: null, t: z };
+    },
+    logFix = (z) => {
+      let q = logParse(z);
+      return q.n === null ? z : X`Atto ${q.n}` + `: ` + q.t;
+    },
     dossierRounds = () =>
       [...new Set(investigationLog.map((x) => x.round))].sort((a, b) => a - b),
     dossierSummary = () =>
@@ -2398,7 +2470,7 @@ function Ft() {
         tw = witnessHistory.includes(e?.id),
         vl = voteHistory
           .filter((z) => z.votes[id] != null)
-          .map((z) => X`${ce(z.votes[id])} (turno ${z.round})`);
+          .map((z) => X`${ce(z.votes[id])} (atto ${z.round})`);
       let bd = e?.bondId != null ? i.find((x) => x.id === e.bondId) : null,
         bdTxt = bd
           ? X` Il suo affine è ${bd.name} (${bd.status === `active` ? X`in gioco` : bd.status === `prison` ? X`prigione` : X`cimitero`}).`
@@ -2486,10 +2558,10 @@ function Ft() {
       if (pl.role === `Mafioso`) {
         let mid =
           ctx === `vote`
-            ? (f.bossMsgVote ?? f.bossMsgSecret)
+            ? (f.bossMsgVote ?? secretMsg())
             : ctx === `elect`
               ? f.bossMsgElect
-              : f.bossMsgSecret;
+              : secretMsg();
         addT(mid, L(`tagBoss`));
       }
       ctx !== `elect` &&
@@ -2498,13 +2570,14 @@ function Ft() {
         addT(pl.blackmail.demandedTargetId, L(`tagBlackmail`));
       return m;
     },
-    susDq = (e, q, a, b, lbl) => {
+    susDq = (e, q, a, b, lbl, help) => {
       let sv = f.suspicions[e.id],
         md = sv === null ? `no` : typeof sv === `number` || (f.susYes || {})[e.id] ? `yes` : null;
       return (0, j.jsx)(Dq, {
         q: q,
         a: a,
         b: b,
+        help: help,
         mode: md,
         players: le(e),
         tags: nameTags(e, `sus`),
@@ -2616,7 +2689,7 @@ function Ft() {
                 children: [
                   (0, j.jsx)(Ct, { size: 20 }),
                   (0, j.jsx)(`span`, {
-                    children: X`Turno ${x.round}: hai identificato ${ce(x.id)} come membro della Mafia.`,
+                    children: X`Atto ${x.round}: hai identificato ${ce(x.id)} come membro della Mafia.`,
                   }),
                 ],
               },
@@ -2629,7 +2702,7 @@ function Ft() {
               {
                 className: `witness-note`,
                 children: [
-                  (0, j.jsx)(`span`, { children: X`Turno ${x.r} · ${x.title}` }),
+                  (0, j.jsx)(`span`, { children: X`Atto ${x.r} · ${x.title}` }),
                   (0, j.jsx)(`p`, { children: x.text }),
                 ],
               },
@@ -2674,7 +2747,7 @@ function Ft() {
               `div`,
               {
                 children: [
-                  recapHead(X`Turno ${r}`),
+                  recapHead(X`Atto ${r}`),
                   (0, j.jsx)(`div`, {
                     className: `event-stack`,
                     children: chronicle
@@ -2713,7 +2786,7 @@ function Ft() {
                       `div`,
                       {
                         className: `event-row`,
-                        children: [(0, j.jsx)(yt, { size: 18 }), (0, j.jsx)(`p`, { children: z })],
+                        children: [(0, j.jsx)(yt, { size: 18 }), (0, j.jsx)(`p`, { children: logFix(z) })],
                       },
                       `il${k}`,
                     ),
@@ -3125,8 +3198,40 @@ function Ft() {
         ],
       });
     },
+    searchOpen = () => !searchLog.some((x) => x.round === o - 1 || (x.kind === `none` && x.round === o - 2)),
+    secretMsg = () => {
+      if (!f.bossShare) return f.bossMsgSecret;
+      let bs = oe.find((x) => x.role === `Boss`),
+        sv = bs ? f.suspicions[bs.id] : null;
+      return typeof sv === `number` ? sv : null;
+    },
     bossMsgBtn = (ctx) => {
       if (!T || T.role !== `Boss` || bossAlone) return null;
+      if (ctx === `secret`) {
+        let sv = secretMsg();
+        return (0, j.jsxs)(`div`, {
+          className: `boss-actions`,
+          style: { margin: `4px 0 18px`, display: `grid`, gap: `8px` },
+          children: [
+            (0, j.jsxs)(`button`, {
+              type: `button`,
+              className: `secondary-action${f.bossShare ? ` share-on` : ``}`,
+              "aria-pressed": !!f.bossShare,
+              onClick: () => p((n) => ({ ...n, bossShare: !n.bossShare, bossMsgSecret: null })),
+              children: [(0, j.jsx)(_t, { size: 18 }), X`Dillo anche ai tuoi picciotti`],
+            }),
+            f.bossShare &&
+              (0, j.jsx)(`p`, {
+                className: `action-help`,
+                style: { margin: 0 },
+                children:
+                  sv != null
+                    ? [X`Messaggio inviato: `, (0, j.jsx)(`strong`, { children: ce(sv) })]
+                    : X`I tuoi picciotti riceveranno il nome che scegli per il depistaggio.`,
+              }),
+          ],
+        });
+      }
       let cur = f[ctx === `vote` ? `bossMsgVote` : ctx === `elect` ? `bossMsgElect` : `bossMsgSecret`];
       return (0, j.jsxs)(`div`, {
         className: `boss-actions`,
@@ -3348,10 +3453,10 @@ function Ft() {
       if (q.role === `Mafioso` && op.bossMsg) {
         let mid =
             op.bossMsg === `vote`
-              ? (f.bossMsgVote ?? f.bossMsgSecret)
+              ? (f.bossMsgVote ?? secretMsg())
               : op.bossMsg === `elect`
                 ? f.bossMsgElect
-                : f.bossMsgSecret,
+                : secretMsg(),
           mt = mid != null ? oe.find((x) => x.id === mid) : null;
         mt &&
           L.push(
@@ -3407,16 +3512,27 @@ function Ft() {
         );
       return L.length ? (0, j.jsx)(j.Fragment, { children: L }) : null;
     },
-    suspExtra = (e) =>
-      (0, j.jsxs)(j.Fragment, {
+    candTagTxt = (c) =>
+      c.tags
+        .map((tg) =>
+          tg === `mag`
+            ? X`Magistrato`
+            : tg === `sug`
+              ? X`indicato dal Magistrato`
+              : tg === `tip`
+                ? X`soffiata`
+                : X`scelta tua`,
+        )
+        .join(` · `),
+    suspExtra = (e) => {
+      let helpTxt =
+          e.role === `Boss` || e.role === `Mafioso`
+            ? X`Depistaggio: indica un nome per confondere il Tribunale, oppure scegli «${L(`mutu`)}». Per il Magistrato sarà un normale sospetto. Se almeno due giocatori scelgono lo stesso nome, emergerà pubblicamente senza rivelare chi lo ha segnalato.`
+            : X`Come tutti, indica in segreto un sospetto, oppure scegli «${L(`susNo`)}» (nessun voto). Se almeno due giocatori scelgono lo stesso nome, emergerà pubblicamente senza rivelare chi lo ha segnalato.`,
+        inside = e.role === `Boss` && !bossAlone && cnSlots(oe) > 1;
+      return (0, j.jsxs)(j.Fragment, {
         children: [
-          (0, j.jsx)(`p`, {
-            className: `action-help susp-help`,
-            children:
-              e.role === `Boss` || e.role === `Mafioso`
-                ? X`Depistaggio: indica un nome per confondere il Tribunale, oppure scegli «${L(`mutu`)}». Per il Magistrato sarà un normale sospetto. Se almeno due giocatori scelgono lo stesso nome, emergerà pubblicamente senza rivelare chi lo ha segnalato.`
-                : X`Come tutti, indica in segreto un sospetto, oppure scegli «${L(`susNo`)}» (nessun voto). Se almeno due giocatori scelgono lo stesso nome, emergerà pubblicamente senza rivelare chi lo ha segnalato.`,
-          }),
+          !inside && (0, j.jsx)(`p`, { className: `action-help susp-help`, children: helpTxt }),
           e.role === `Boss` || e.role === `Mafioso`
             ? susDq(
                 e,
@@ -3424,10 +3540,12 @@ function Ft() {
                 L(`idea`),
                 L(`mutu`),
                 X`Depistaggio`,
+                inside ? helpTxt : void 0,
               )
             : susDq(e, X`Hai un sospetto da segnalare?`, L(`idea`), L(`susNo`), X`Il tuo sospetto`),
         ],
-      }),
+      });
+    },
     rc = (p) =>
       p
         ? p.id === magistrateId || p.role === `Magistrato` || p.role === `Poliziotto`
@@ -3445,11 +3563,12 @@ function Ft() {
     policeHint = (e) => {
       let miss = [];
       let pi = policeInfo(f, e.id);
-      !pi.mg && pi.free === null && miss.push(X`la persona da proteggere`);
+      pi.mode === null && miss.push(X`la scelta: Difesa, Perquisizione o Non agire`);
+      pi.mode === `difesa` && !pi.mg && pi.free === null && miss.push(X`la persona da proteggere`);
       pi.sel.length < pi.need &&
         miss.push(pi.max > 1 ? X`chi proteggere (al massimo 2)` : X`chi proteggere (una persona)`);
       pi.sel.some((id) => !pi.signOk(id)) && miss.push(X`la difesa per ogni persona protetta`);
-      f.searchBy === e.id && f.searchId === null && miss.push(X`chi perquisire`);
+      pi.mode === `perq` && f.searchId === null && miss.push(X`chi perquisire`);
       f.suspicions[e.id] === void 0 && miss.push(X`il sospetto (o «${L(`susNo`)}»)`);
       return miss.length
         ? (0, j.jsx)(`p`, {
@@ -3630,8 +3749,46 @@ function Ft() {
     De0 = (e) => {
       let magistrateBlock = (e) => {
         let n = oe.some((e) => polSeat(e) && e.id !== magistrateId);
+        let canSearch = n && searchOpen();
         return (0, j.jsxs)(j.Fragment, {
           children: [
+            (0, j.jsxs)(`div`, {
+              className: `mag-left`,
+              children: [
+                (0, j.jsx)(`p`, {
+                  className: `action-help`,
+                  children: X`Di notte non si aprono fascicoli: i dossier si aprono soltanto in tribunale. Qui puoi rileggere ciò che hai scoperto finora e suggerire alla Polizia chi proteggere.`,
+                }),
+                canSearch &&
+                  (0, j.jsxs)(`div`, {
+                    className: `action-banner law`,
+                    children: [
+                      (0, j.jsx)(yt, { size: 24 }),
+                      (0, j.jsxs)(`div`, {
+                        children: [
+                          (0, j.jsx)(`span`, { children: X`Consiglio alla Polizia` }),
+                          (0, j.jsx)(`strong`, { children: X`Suggerisci su chi indagare` }),
+                        ],
+                      }),
+                    ],
+                  }),
+                canSearch &&
+                  (0, j.jsx)(`p`, {
+                    className: `action-help`,
+                    children: X`Suggerisci alla Polizia su chi fare un'eventuale perquisizione.`,
+                  }),
+                canSearch &&
+                  (0, j.jsx)(It, {
+                    label: X`Suggerimento per la perquisizione`,
+                    players: [{ id: -1, name: X`Nessun suggerimento` }, ...oe.filter((t) => t.id !== e.id)],
+                    selected: f.searchSuggestionId ?? -1,
+                    onSelect: (id) => p((t) => ({ ...t, searchSuggestionId: id === -1 ? null : id })),
+                  }),
+              ],
+            }),
+            (0, j.jsxs)(`div`, {
+              className: `mag-right`,
+              children: [
             (0, j.jsxs)(`div`, {
               className: `action-banner law`,
               children: [
@@ -3643,10 +3800,6 @@ function Ft() {
                   ],
                 }),
               ],
-            }),
-            (0, j.jsx)(`p`, {
-              className: `action-help`,
-              children: X`Di notte non si aprono fascicoli: i dossier si aprono soltanto in tribunale. Qui puoi rileggere ciò che hai scoperto finora e suggerire alla Polizia chi proteggere.`,
             }),
             n
               ? (0, j.jsxs)(j.Fragment, {
@@ -3670,6 +3823,8 @@ function Ft() {
                     className: `action-help`,
                     children: X`Non c'è più un Poliziotto in gioco: nessun suggerimento da dare.`,
                   }),
+              ],
+            }),
           ],
         });
       };
@@ -3814,7 +3969,8 @@ function Ft() {
                 }))(e),
             pendingRetaliation &&
               retOpts().length > 0 &&
-              (0, j.jsxs)(j.Fragment, {
+              (0, j.jsxs)(`div`, {
+                className: `bonus-col`,
                 children: [
                   (0, j.jsxs)(`div`, {
                     className: `action-banner mafia`,
@@ -3956,11 +4112,16 @@ function Ft() {
             }),
           setMine = (patch) => p((n) => ({ ...n, ops: cnSetOp(n, st.mine.k, patch) })),
           abstain = () =>
-            p((n) => ({
-              ...n,
-              ops: release(n),
-              mafiaAbstentions: { ...n.mafiaAbstentions, [e.id]: !0 },
-            })),
+            p((n) => {
+              let join = { ...n.mafiaJoin };
+              delete join[e.id];
+              return {
+                ...n,
+                ops: release(n),
+                mafiaJoin: join,
+                mafiaAbstentions: { ...n.mafiaAbstentions, [e.id]: !0 },
+              };
+            }),
           setJoin = (v) =>
             p((n) => ({
               ...n,
@@ -4016,61 +4177,87 @@ function Ft() {
               ],
             });
           },
-          orderUI = () =>
+          targetGrid = () =>
             (0, j.jsxs)(j.Fragment, {
               children: [
-                earlier.some((x) => f.mafiaAbstentions[x.id] === !0) &&
+                (0, j.jsx)(Nm, {
+                  label: X`Quale bersaglio scegli?`,
+                  players: st.ops.map((o) => {
+                    let mineOp = o.x === e.id,
+                      free = o.x == null,
+                      join = st.joinable.some((z) => z.k === o.k);
+                    return {
+                      id: o.t,
+                      name: ce(o.t),
+                      badges:
+                        !mineOp && !free
+                          ? [o.a === `attacco` ? o.s : o.a === `ricatto` ? `ricatto` : null].filter(Boolean)
+                          : [],
+                      disabled: !mineOp && !free && !join,
+                    };
+                  }),
+                  selected: [
+                    ...(cur ? [cur.t] : []),
+                    ...(st.joined ? [st.joined.t] : []),
+                  ],
+                  onToggle: (id) => {
+                    let o = st.ops.find((z) => z.t === id);
+                    if (!o) return;
+                    if (o.x == null || o.x === e.id)
+                      p((n) => {
+                        let join = { ...n.mafiaJoin };
+                        delete join[e.id];
+                        return {
+                          ...n,
+                          ops: release(n),
+                          mafiaJoin: join,
+                          mafiaPick: { ...n.mafiaPick, [e.id]: o.k },
+                          mafiaAbstentions: { ...n.mafiaAbstentions, [e.id]: !1 },
+                        };
+                      });
+                    else setJoin(o.k);
+                  },
+                }),
+                (0, j.jsx)(`p`, {
+                  className: `action-help`,
+                  children: X`L'icona sul bersaglio mostra l'azione già scelta da un compare. Un bersaglio non può essere colpito con due armi diverse: se un compare attacca con la rivoltella puoi solo unirti al suo conflitto a fuoco. Le armi già usate da un compare su un altro bersaglio non sono selezionabili.`,
+                }),
+                st.joined &&
+                  note(
+                    X`Ti unisci al conflitto a fuoco contro ${ce(st.joined.t)}. Per cambiare scegli un altro bersaglio, oppure passa.`,
+                    `joined`,
+                  ),
+              ],
+            }),
+          orderUI = (locked) =>
+            (0, j.jsxs)(j.Fragment, {
+              children: [
+                !locked &&
+                  earlier.some((x) => f.mafiaAbstentions[x.id] === !0) &&
                   note(
                     multi
                       ? X`Un compare ha lasciato che te ne occupassi tu. Scegli come agire.`
                       : X`Il tuo compare ha lasciato che te ne occupassi tu. Scegli come agire sul bersaglio.`,
                     `left`,
                   ),
-                multi &&
-                  pickable.length > 1 &&
-                  (0, j.jsxs)(j.Fragment, {
-                    children: [
-                      (0, j.jsx)(`p`, { className: `field-label`, children: X`Quale bersaglio prendi in carico?` }),
-                      (0, j.jsx)(`div`, {
-                        className: `segmented target-pick`,
-                        "aria-label": X`Quale bersaglio prendi in carico?`,
-                        children: pickable.map((o) =>
-                          (0, j.jsx)(
-                            `button`,
-                            {
-                              className: cur && cur.k === o.k ? `active` : ``,
-                              onClick: () =>
-                                p((n) => ({
-                                  ...n,
-                                  ops: release(n),
-                                  mafiaPick: { ...n.mafiaPick, [e.id]: o.k },
-                                })),
-                              children: ce(o.t),
-                            },
-                            o.k,
-                          ),
-                        ),
-                      }),
-                    ],
-                  }),
                 (0, j.jsxs)(`div`, {
                   className: `segmented mafia-options has-icons`,
                   "aria-label": X`Azione della Mafia`,
                   children: [
                     (0, j.jsx)(`button`, {
                       className: st.mine && st.mine.a === `attacco` ? `active` : ``,
-                      disabled: !cur,
+                      disabled: !cur || !!locked,
                       onClick: () => act(`attacco`),
                       children: [ic(`attacco`), L(`atk`)],
                     }),
                     (0, j.jsx)(`button`, {
                       className: st.mine && st.mine.a === `ricatto` ? `active` : ``,
-                      disabled: !cur,
+                      disabled: !cur || !!locked,
                       onClick: () => act(`ricatto`),
                       children: [ic(`ricatto`), L(`blk`)],
                     }),
                     (0, j.jsx)(`button`, {
-                      className: f.mafiaAbstentions[e.id] ? `active` : ``,
+                      className: f.mafiaAbstentions[e.id] || locked ? `active` : ``,
                       onClick: abstain,
                       children: [ic(`astensione`), later.length ? L(`pass`) : L(`nothing`)],
                     }),
@@ -4098,19 +4285,36 @@ function Ft() {
               ],
             }),
           normalUI = () => {
+            // piu' bersagli: griglia con le icone delle azioni dei compari
+            if (multi && (pickable.length || st.joinable.length))
+            {
+              // bersaglio con rivoltella di un compare -> solo «unisciti / lascia fare»;
+              // bersaglio ancora libero -> solo attacco / ricatto / lascio fare
+              let joinMode = !!st.joined || (!cur && !pickable.length);
+              return (0, j.jsxs)(j.Fragment, {
+                children: [targetGrid(), joinMode ? joinUI() : orderUI()],
+              });
+            }
             // c'e' ancora un bersaglio libero (o gia' tuo)
             if (pickable.length)
               return (0, j.jsxs)(j.Fragment, { children: [joinUI(), !st.joined && orderUI()] });
             if (st.joinable.length) return joinUI();
             let one = st.ops.length === 1 ? st.ops[0] : null;
-            return note(
-              one && one.a === `attacco`
-                ? X`Un compare attacca ${ce(one.t)} con un metodo a cui non puoi unirti: ci si può unire solo al conflitto a fuoco. Conferma il passaggio.`
-                : X`Il lavoro è già stato assegnato ai compari. Conferma il passaggio senza crearne un altro.`,
-              `done`,
-            );
+            // nessuna azione possibile: attacco e ricatto bloccati, resta selezionato «lascio fare agli altri»
+            return (0, j.jsxs)(j.Fragment, {
+              children: [
+                note(
+                  one && one.a === `attacco`
+                    ? X`Un compare attacca ${ce(one.t)} con un metodo a cui non puoi unirti: ci si può unire solo al conflitto a fuoco. Conferma il passaggio.`
+                    : X`Il lavoro è già stato assegnato ai compari. Conferma il passaggio senza crearne un altro.`,
+                  `done`,
+                ),
+                orderUI(!0),
+              ],
+            });
           };
-        return (0, j.jsxs)(j.Fragment, {
+        return (0, j.jsxs)(`div`, {
+          className: `maf-ops`,
           children: [
             newBossP &&
               (0, j.jsxs)(`div`, {
@@ -4320,7 +4524,22 @@ function Ft() {
                   ],
                 }),
               ((pi) => {
-                let searchCard = null,
+                let usedLast = searchLog.some(
+                    (x) => x.round === o - 1 || (x.kind === `none` && x.round === o - 2),
+                  ),
+                  wasEmpty = searchLog.some((x) => x.kind === `none` && x.round >= o - 2 && x.round < o),
+                  other = f.searchBy != null && f.searchBy !== e.id,
+                  setMode = (m) =>
+                    p((n) => {
+                      let own = (n.police || {})[e.id] || {},
+                        mine = n.searchBy === e.id;
+                      return {
+                        ...n,
+                        police: { ...(n.police || {}), [e.id]: { ...own, mode: m } },
+                        searchBy: m === `perq` ? e.id : mine ? null : n.searchBy,
+                        searchId: m === `perq` ? (mine ? n.searchId : null) : mine ? null : n.searchId,
+                      };
+                    }),
                   setMe = (fn) =>
                     p((n) => {
                       let own = (n.police || {})[e.id] || {};
@@ -4364,6 +4583,14 @@ function Ft() {
                         `tone-blue`,
                         [X`Il Magistrato suggerisce di proteggere: `, (0, j.jsx)(`strong`, { children: ce(f.policeSuggestionId) }), `.`],
                       ),
+                    f.searchSuggestionId != null &&
+                      searchOpen() &&
+                      oe.some((x) => x.id === f.searchSuggestionId) &&
+                      box(yt, `tone-blue`, [
+                        X`Il Magistrato suggerisce di perquisire: `,
+                        (0, j.jsx)(`strong`, { children: ce(f.searchSuggestionId) }),
+                        `.`,
+                      ]),
                     pi.cands.some((c) => c.tags.includes(`tip`)) &&
                       f.witnessTipId != null &&
                       box(
@@ -4375,6 +4602,53 @@ function Ft() {
                           X` sembra essere in pericolo.`,
                         ],
                       ),
+                    (0, j.jsxs)(`div`, {
+                      className: `segmented mafia-options has-icons police-options`,
+                      "aria-label": X`Azione della Polizia`,
+                      children: [
+                        (0, j.jsx)(`button`, {
+                          className: pi.mode === `difesa` ? `active` : ``,
+                          onClick: () => setMode(`difesa`),
+                          children: [ic(`difesa`), X`Difesa`],
+                        }),
+                        (0, j.jsx)(`button`, {
+                          className: pi.mode === `perq` ? `active` : ``,
+                          disabled: usedLast || other,
+                          onClick: () => setMode(`perq`),
+                          children: [ic(`perquisizione`), X`Perquisizione`],
+                        }),
+                        (0, j.jsx)(`button`, {
+                          className: pi.mode === `nessuna` ? `active` : ``,
+                          onClick: () => setMode(`nessuna`),
+                          children: [ic(`astensione`), X`Non agire`],
+                        }),
+                      ],
+                    }),
+                    usedLast &&
+                      (0, j.jsx)(`p`, {
+                        className: `action-help`,
+                        children: wasEmpty
+                          ? X`La Polizia ha perquisito un innocente: per due atti nessun poliziotto può perquisire.`
+                          : X`La Polizia ha perquisito la scorsa notte: stanotte non può rifarlo.`,
+                      }),
+                    other &&
+                      (0, j.jsx)(`p`, {
+                        className: `action-help`,
+                        children: X`${ce(f.searchBy)} ha già deciso di perquisire qualcuno stanotte: una sola perquisizione a notte.`,
+                      }),
+                    pi.mode === `perq` &&
+                      (0, j.jsx)(It, {
+                        label: X`Chi perquisisci?`,
+                        players: oe.filter((x) => x.id !== magistrateId && x.id !== e.id),
+                        selected: f.searchId,
+                        tags:
+                          f.searchSuggestionId != null
+                            ? { [f.searchSuggestionId]: X`sospetto del Magistrato` }
+                            : null,
+                        onSelect: (id) => p((n) => ({ ...n, searchId: id })),
+                      }),
+                    ...(pi.mode === `difesa`
+                      ? [
                     !pi.mg &&
                       (0, j.jsx)(It, {
                         label: X`Persona da proteggere`,
@@ -4387,7 +4661,7 @@ function Ft() {
                         label: pi.max > 1 ? X`Chi proteggi? (al massimo 2)` : X`Chi proteggi? (una persona)`,
                         players: pi.cands.map((c) => ({
                           id: c.id,
-                          name: ce(c.id),
+                          name: ce(c.id) + ` (` + candTagTxt(c) + `)`,
                           badges: pi.mates.filter((m) => m.id === c.id).map((m) => m.sign),
                         })),
                         selected: pi.sel,
@@ -4409,72 +4683,8 @@ function Ft() {
                     pi.cands.length > 0 &&
                       (0, j.jsx)(`p`, {
                         className: `action-help`,
-                        children: pi.cands
-                          .map(
-                            (c) =>
-                              ce(c.id) +
-                              ` (` +
-                              c.tags
-                                .map((tg) =>
-                                  tg === `mag`
-                                    ? X`Magistrato`
-                                    : tg === `sug`
-                                      ? X`indicato dal Magistrato`
-                                      : tg === `tip`
-                                        ? X`segnalazione`
-                                        : X`scelta tua`,
-                                )
-                                .join(` · `) +
-                              `)`,
-                          )
-                          .join(` · `),
+                        children: pi.cands.map((c) => ce(c.id) + ` (` + candTagTxt(c) + `)`).join(` · `),
                       }),
-                    ...(() => {
-                      let usedLast = searchLog.some(
-                          (x) => x.round === o - 1 || (x.kind === `none` && x.round === o - 2),
-                        ),
-                        wasEmpty = searchLog.some(
-                          (x) => x.kind === `none` && x.round >= o - 2 && x.round < o,
-                        ),
-                        other = f.searchBy != null && f.searchBy !== e.id,
-                        mine = f.searchBy === e.id,
-                        card = {
-                          icon: `🔎`,
-                          title: X`Perquisizione`,
-                          sub: X`Cerca indizi in casa di qualsiasi giocatore`,
-                          active: mine,
-                          disabled: usedLast || other,
-                          onClick: () =>
-                            p((n) => ({ ...n, searchBy: mine ? null : e.id, searchId: null })),
-                        };
-                      searchCard = card;
-                      return [
-                        usedLast &&
-                          (0, j.jsx)(`p`, {
-                            key: `sl`,
-                            className: `action-help`,
-                            children: wasEmpty
-                              ? X`La Polizia ha perquisito un innocente: per due atti nessun poliziotto può perquisire.`
-                              : X`La Polizia ha perquisito la scorsa notte: stanotte non può rifarlo.`,
-                          }),
-                        other &&
-                          (0, j.jsx)(`p`, {
-                            key: `so`,
-                            className: `action-help`,
-                            children: X`${ce(f.searchBy)} ha già deciso di perquisire qualcuno stanotte: una sola perquisizione a notte.`,
-                          }),
-                        mine &&
-                          (0, j.jsx)(It, {
-                            key: `ss`,
-                            label: X`Chi perquisisci?`,
-                            players: oe.filter((x) => x.id !== magistrateId && x.id !== e.id),
-                            selected: f.searchId,
-                            onSelect: (id) => p((n) => ({ ...n, searchId: id })),
-                          }),
-                      ];
-                    })(),
-                    pi.sel.length === 0 &&
-                      (0, j.jsx)(Lt, { kind: `police`, noSigns: !0, extra: searchCard }),
                     ...pi.sel.flatMap((id, k) => [
                       (0, j.jsx)(
                         `p`,
@@ -4488,11 +4698,12 @@ function Ft() {
                           off: pi.off(id),
                           value: pi.signOk(id) ? pi.signs[id] : null,
                           onChange: (sg) => setMe((own) => ({ signs: { ...(own.signs || {}), [id]: sg } })),
-                          extra: k === pi.sel.length - 1 ? searchCard : null,
                         },
                         `plt${k}`,
                       ),
                     ]),
+                        ]
+                      : []),
                   ],
                 });
               })(policeInfo(f, e.id)),
@@ -4529,7 +4740,7 @@ function Ft() {
                 }),
               e.id !== magistrateId &&
                 (0, j.jsx)(`p`, {
-                  className: `action-help`,
+                  className: `action-help susp-help`,
                   children: X`Ogni notte devi indicare un sospetto, oppure scegliere «${L(`susNo`)}» (nessun voto). Se almeno due giocatori scelgono lo stesso nome, emergerà pubblicamente senza rivelare chi lo ha segnalato.`,
                 }),
               e.id !== magistrateId &&
@@ -4548,7 +4759,7 @@ function Ft() {
       if (!u) return we(`azione`);
       if (!T) return null;
       return (0, j.jsxs)(`main`, {
-        className: `action-page page-enter ${rc(T)}${T.role === `Boss` && !bossAlone && cnSlots(oe) > 1 ? ` boss-multi` : ``}`,
+        className: `action-page page-enter ${rc(T)}${T.role === `Boss` && !bossAlone && cnSlots(oe) > 1 ? ` boss-multi` : ``}${T.role === `Mafioso` ? ` maf-2col` : ``}${T.id === witnessId && T.role === `Cittadino` ? ` cit-2col` : ``}${T.id === magistrateId ? ` mag-2col` : ``}`,
         children: [
           (0, j.jsxs)(`p`, { className: `eyebrow`, children: [X`AZIONE SEGRETA · `, T.name] }),
           (0, j.jsx)(`button`, {
@@ -4916,12 +5127,12 @@ function Ft() {
               pendP = H.targetId === null ? oe.find((x) => x.id === H.pendingId) : null,
               pubTxt = (nm) =>
                 isVol
-                  ? X`Turno ${o}: ${nm} si è offerto volontario per testimoniare.`
+                  ? X`Atto ${o}: ${nm} si è offerto volontario per testimoniare.`
                   : isSearch
-                    ? X`Turno ${o}: il Magistrato interroga ${nm}, perquisito dalla Polizia.`
+                    ? X`Atto ${o}: il Magistrato interroga ${nm}, perquisito dalla Polizia.`
                     : isBonus
-                      ? X`Turno ${o}: il Magistrato interroga ${nm}, citato in una testimonianza.`
-                      : X`Turno ${o}: il Magistrato interroga ${nm}.`,
+                      ? X`Atto ${o}: il Magistrato interroga ${nm}, citato in una testimonianza.`
+                      : X`Atto ${o}: il Magistrato interroga ${nm}.`,
               ttl = isVol
                 ? X`Testimonianza volontaria`
                 : isSearch
@@ -5301,46 +5512,109 @@ function Ft() {
                     : null;
                 })(),
               hasMag &&
-                (0, j.jsxs)(`div`, {
-                  style: { marginTop: `18px`, textAlign: `left` },
-                  children: [
-                    (0, j.jsx)(`p`, { className: `eyebrow`, children: X`SOSPETTI DELLA NOTTE` }),
-                    (0, j.jsx)(`p`, {
-                      className: `action-help`,
-                      style: { margin: `0 0 10px` },
-                      children: X`Solo tu vedi questi sospetti e i dossier già raccolti. Usali per decidere chi interrogare in tribunale.`,
-                    }),
-                    Object.entries(f.suspicions).length > 0
-                      ? (0, j.jsx)(`div`, {
-                          className: `event-stack`,
-                          children: Object.entries(f.suspicions).map(([sid, tg], r) =>
-                            (0, j.jsxs)(
-                              `div`,
-                              {
-                                className: `event-row`,
-                                children: [
-                                  (0, j.jsx)(Tt, { size: 18 }),
-                                  (0, j.jsx)(`p`, {
+                (() => {
+                  let acc = (key, title, count, body) => {
+                      let isOpen = tribOpen === key;
+                      return (0, j.jsxs)(
+                        `div`,
+                        {
+                          className: `trib-acc${isOpen ? ` open` : ``}`,
+                          children: [
+                            (0, j.jsxs)(`button`, {
+                              type: `button`,
+                              className: `trib-acc-head`,
+                              "aria-expanded": isOpen,
+                              onClick: () => setTribOpen(isOpen ? null : key),
+                              children: [
+                                (0, j.jsx)(`span`, { children: title }),
+                                (0, j.jsx)(`em`, { children: count }),
+                                (0, j.jsx)(`i`, { "aria-hidden": `true`, children: isOpen ? `−` : `+` }),
+                              ],
+                            }),
+                            isOpen && (0, j.jsx)(`div`, { className: `trib-acc-body`, children: body }),
+                          ],
+                        },
+                        key,
+                      );
+                    },
+                    susList = Object.entries(f.suspicions),
+                    acts = dossierRounds();
+                  return (0, j.jsxs)(`div`, {
+                    className: `trib-panel`,
+                    style: { marginTop: `18px`, textAlign: `left` },
+                    children: [
+                      (0, j.jsx)(`p`, { className: `eyebrow`, children: X`SOSPETTI DI QUESTA NOTTE` }),
+                      (0, j.jsx)(`p`, {
+                        className: `action-help`,
+                        style: { margin: `0 0 10px` },
+                        children: X`Solo tu vedi questi sospetti e i fascicoli già aperti. Usali per decidere chi interrogare in tribunale.`,
+                      }),
+                      susList.length > 0
+                        ? acc(
+                            `sus`,
+                            X`Elenco dei sospetti`,
+                            susList.length,
+                            (0, j.jsx)(`div`, {
+                              className: `event-stack`,
+                              children: susList.map(([sid, tg], r) =>
+                                (0, j.jsxs)(
+                                  `div`,
+                                  {
+                                    className: `event-row`,
                                     children: [
-                                      (0, j.jsx)(`strong`, { key: `n`, children: ce(Number(sid)) }),
-                                      tg === null
-                                        ? X` ha scelto «${L(`susNo`)}» (nessun sospetto)`
-                                        : X` sospetta di ${ce(tg)}`,
+                                      (0, j.jsx)(Tt, { size: 18 }),
+                                      (0, j.jsx)(`p`, {
+                                        children: [
+                                          (0, j.jsx)(`strong`, { key: `n`, children: ce(Number(sid)) }),
+                                          tg === null
+                                            ? X` ha scelto «${L(`susNo`)}» (nessun sospetto)`
+                                            : X` sospetta di ${ce(tg)}`,
+                                        ],
+                                      }),
                                     ],
-                                  }),
-                                ],
-                              },
-                              `sosp-${r}`,
-                            ),
-                          ),
-                        })
-                      : (0, j.jsx)(`p`, {
-                          className: `action-help`,
-                          children: X`Nessun sospetto raccolto questa notte.`,
-                        }),
-                    (0, j.jsx)(`div`, { style: { marginTop: `10px` }, children: dossierSummary() }),
-                  ],
-                }),
+                                  },
+                                  `sosp-${r}`,
+                                ),
+                              ),
+                            }),
+                          )
+                        : (0, j.jsx)(`p`, {
+                            className: `action-help`,
+                            children: X`Nessun sospetto raccolto questa notte.`,
+                          }),
+                      (0, j.jsx)(`p`, { className: `eyebrow`, style: { marginTop: `22px` }, children: X`FASCICOLI GIÀ APERTI` }),
+                      acts.length > 0
+                        ? acts.map((r) => {
+                            let rows = investigationLog.filter((x) => x.round === r);
+                            return acc(
+                              `atto-${r}`,
+                              X`Atto ${r}`,
+                              rows.length,
+                              (0, j.jsx)(`div`, {
+                                className: `event-stack`,
+                                children: rows.map((x, k) =>
+                                  (0, j.jsxs)(
+                                    `div`,
+                                    {
+                                      className: `event-row`,
+                                      children: [
+                                        (0, j.jsx)(vt, { size: 18 }),
+                                        (0, j.jsx)(`p`, { children: dossierRowText(x) }),
+                                      ],
+                                    },
+                                    `dos-${r}-${k}`,
+                                  ),
+                                ),
+                              }),
+                            );
+                          })
+                        : (0, j.jsx)(`p`, {
+                            className: `action-help`,
+                            children: X`Nessun fascicolo aperto finora.`,
+                          }),
+                    ],
+                  });
+                })(),
               hasMag &&
                 (0, j.jsxs)(`div`, {
                   style: wrap,
@@ -5406,19 +5680,69 @@ function Ft() {
                   children: st,
                 }),
               interrogationLog.length > 0 &&
-                (0, j.jsx)(`div`, {
-                  className: `event-stack`,
-                  children: interrogationLog.map((z, k) =>
-                    (0, j.jsxs)(
-                      `div`,
-                      {
-                        className: `event-row`,
-                        children: [(0, j.jsx)(yt, { size: 18 }), (0, j.jsx)(`p`, { children: z })],
-                      },
-                      `interrogatorio-${k}`,
-                    ),
-                  ),
-                }),
+                (() => {
+                  let items = interrogationLog.map(logParse),
+                    nums = [...new Set(items.filter((q) => q.n !== null).map((q) => q.n))].sort((a, b) => a - b),
+                    loose = items.filter((q) => q.n === null);
+                  return (0, j.jsxs)(`div`, {
+                    className: `trib-panel`,
+                    style: { margin: `18px 0`, textAlign: `left` },
+                    children: [
+                      nums.map((r) => {
+                        let rows = items.filter((q) => q.n === r),
+                          key = `log-${r}`,
+                          isOpen = logOpen === key;
+                        return (0, j.jsxs)(
+                          `div`,
+                          {
+                            className: `trib-acc${isOpen ? ` open` : ``}`,
+                            children: [
+                              (0, j.jsxs)(`button`, {
+                                type: `button`,
+                                className: `trib-acc-head`,
+                                "aria-expanded": isOpen,
+                                onClick: () => setLogOpen(isOpen ? null : key),
+                                children: [
+                                  (0, j.jsx)(`span`, { children: X`Atto ${r}` }),
+                                  (0, j.jsx)(`em`, { children: rows.length }),
+                                  (0, j.jsx)(`i`, { "aria-hidden": `true`, children: isOpen ? `−` : `+` }),
+                                ],
+                              }),
+                              isOpen &&
+                                (0, j.jsx)(`div`, {
+                                  className: `trib-acc-body`,
+                                  children: (0, j.jsx)(`div`, {
+                                    className: `event-stack`,
+                                    children: rows.map((q, k) =>
+                                      (0, j.jsxs)(
+                                        `div`,
+                                        {
+                                          className: `event-row`,
+                                          children: [(0, j.jsx)(yt, { size: 18 }), (0, j.jsx)(`p`, { children: q.t })],
+                                        },
+                                        `interrogatorio-${r}-${k}`,
+                                      ),
+                                    ),
+                                  }),
+                                }),
+                            ],
+                          },
+                          key,
+                        );
+                      }),
+                      loose.map((q, k) =>
+                        (0, j.jsxs)(
+                          `div`,
+                          {
+                            className: `event-row`,
+                            children: [(0, j.jsx)(yt, { size: 18 }), (0, j.jsx)(`p`, { children: q.t })],
+                          },
+                          `interrogatorio-x-${k}`,
+                        ),
+                      ),
+                    ],
+                  });
+                })(),
               hasMag &&
                 (0, j.jsxs)(`div`, {
                   style: {
@@ -5650,9 +5974,9 @@ function Ft() {
                   ? X`${mgp.name} è stato eletto Magistrato.`
                   : mm > cc
                     ? X`Boss e scagnozzi sono in maggioranza: ${mm} contro ${cc} ancora in gioco.`
-                    : X`Sono trascorsi sei turni senza che la Mafia venisse fermata (${mm} mafiosi contro ${cc} ancora in gioco).`
+                    : X`Sono trascorsi ${cnActs(cfg, i.length)} atti senza che la Mafia venisse fermata (${mm} mafiosi contro ${cc} ancora in gioco).`
                 : re === `Stallo`
-                  ? X`Sei turni sono passati senza vincitori: ${mm} mafiosi contro ${cc} ancora in gioco.`
+                  ? X`${cnActs(cfg, i.length)} atti sono passati senza vincitori: ${mm} mafiosi contro ${cc} ancora in gioco.`
                   : bossOnly
                     ? X`Il Boss è fuori gioco: arrestato o morto in azione.`
                     : X`Nessun Boss o scagnozzo è rimasto in libertà.`;
@@ -5745,7 +6069,7 @@ function Ft() {
                   (0, j.jsxs)(`p`, {
                     style: { margin: 0 },
                     children: [
-                      (0, j.jsx)(`strong`, { children: X`Turno ` + (cnOffer.s.round || 1) + `/6` }),
+                      (0, j.jsx)(`strong`, { children: X`Atto ` + (cnOffer.s.round || 1) + `/` + cnActs(cnCfgClean(cnOffer.s.cfg), (cnOffer.s.players || []).length) }),
                       ` · `,
                       CN_PHASES[cnOffer.s.phase] || cnOffer.s.phase,
                     ],

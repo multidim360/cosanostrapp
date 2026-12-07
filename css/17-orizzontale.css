@@ -40,6 +40,16 @@
     padding-left: 24px;
     padding-right: 24px;
   }
+  /* Boss: l'attacco bonus per un ricatto disobbedito occupa la colonna di destra,
+     con il pulsante di conferma sotto; a sinistra restano azione e operazione del Boss */
+  .action-page > .bonus-col {
+    break-before: column;
+    break-inside: auto;
+    margin-top: 0;
+  }
+  .action-page > .bonus-col > :first-child {
+    margin-top: 0;
+  }
   .content-page .sticky-action {
     column-span: all;
   }

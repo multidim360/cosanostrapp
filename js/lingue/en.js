@@ -158,8 +158,8 @@ var EN = {
   "In piazza si sussurra, ma le voci sono confuse e contraddittorie.":
     "Whispers in the square, but the rumors are confused and contradictory.",
   "La Giuria si è astenuta: nessun arresto.": "The Jury abstained: no arrests.",
-  "Il voto è finito in parità: nessun arresto in questo turno.":
-    "The vote ended in a tie: no arrests this round.",
+  "Il voto è finito in parità: nessun arresto in questo atto.":
+    "The vote ended in a tie: no arrests this act.",
   "{0} è stato mandato in prigione con {1} voti.": "{0} was sent to prison with {1} votes.",
   "Scandalo in questura: arrestato il poliziotto corrotto {0}.":
     "Scandal at police headquarters: corrupt police officer {0} arrested.",
@@ -178,8 +178,8 @@ var EN = {
   Verdetto: "Verdict",
   "Fine partita": "Game over",
   "Atto {0} - {1} - {2} in gioco": "Act {0} - {1} - {2} in play",
-  "Benvenuti o bentornati in Sicilia. In questa città pochi sanno davvero se chi mente lo fa per mestiere o perché ha paura delle conseguenze di ciò che dirà. C'è poi chi, da buon siciliano, continua a dire «Nun sacciu nenti». Vesti i panni del Magistrato che conduce le indagini o quelli del Boss che nell'ombra muove i suoi scagnozzi.\nTrionferà la giustizia o la città si piegherà ai ricatti della Mafia?\nChe il migliore dica: «Questa partita è stata 'Cosa Nostra!'»":
-    "Welcome, or welcome back, to Sicily. In this city few people truly know whether those who lie do it for a living or out of fear of the consequences of what they might say. And then there are those who, as good Sicilians, keep saying «Nun sacciu nenti» (“I know nothing”). Put on the robes of the Magistrate who leads the investigation, or those of the Boss who moves his henchmen from the shadows.\nWill justice triumph, or will the city bow to the Mafia's blackmail?\nMay the best one say: «This game was 'Cosa Nostra!'»",
+  "Benvenuti o bentornati in Sicilia. In questa città pochi sanno davvero se chi mente lo fa per mestiere o perché ha paura delle conseguenze di ciò che dirà. C'è poi chi, da buon siciliano, continua a dire \"Nun sacciu nenti\". Vesti i panni del Magistrato che conduce le indagini o quelli del Boss che nell'ombra dice ai suoi \"picciotti\" cosa devono fare.\nTrionferà la giustizia o la città si piegherà ai ricatti della Mafia?\nChe il migliore dica: «Questa partita è \"Cosa..Nostra\" !»":
+    "Welcome, or welcome back, to Sicily. In this city few people truly know whether those who lie do it for a living or out of fear of the consequences of what they might say. And then there are those who, as good Sicilians, keep saying \"Nun sacciu nenti\" (“I know nothing”). Put on the robes of the Magistrate who leads the investigation, or those of the Boss who tells his \"picciotti\" from the shadows what to do.\nWill justice triumph, or will the city bow to the Mafia's blackmail?\nMay the best one say: «This game is \"Cosa..Nostra\" !»",
   "Nessuno conduce, tutti giocano.": "No one leads, everyone plays.",
   "Un solo smartphone custodisce ruoli, azioni e verdetti. Passalo di mano senza chiudere gli occhi. Scegliete un giocatore che leggerà gli eventi comuni e il Magistrato conduce l'udienza pubblica. Tutto il resto lo sceglierete in silenzio, quando il telefono verrà passato a voi.":
     "One smartphone keeps roles, actions and verdicts. Pass it from hand to hand without closing your eyes. Choose a player who will read the common events, and the Magistrate leads the public hearing. Everything else you will choose in silence, when the phone is passed to you.",
@@ -267,9 +267,9 @@ var EN = {
   " Si è avvalso della facoltà di non rispondere.": " They invoked the right to remain silent.",
   " Testimonianza {0}.": " Testimony: {0}.",
   " Nomi citati: {0}.": " Names mentioned: {0}.",
-  "Turno {0} · {1}{2}: {3}{4}{5}": "Round {0} · {1}{2}: {3}{4}{5}",
+  "Atto {0} · {1}{2}: {3}{4}{5}": "Act {0} · {1}{2}: {3}{4}{5}",
   "Nessun fascicolo aperto finora.": "No dossier opened so far.",
-  "{0} (turno {1})": "{0} (round {1})",
+  "{0} (atto {1})": "{0} (act {1})",
   "Ha votato per mandare in prigione: {0}. ": "Voted to send to prison: {0}. ",
   "Finora non ha votato per mandare in prigione nessuno. ":
     "So far has not voted to send anyone to prison. ",
@@ -410,6 +410,10 @@ var EN = {
   " ha scelto «{0}» (nessun sospetto)": " chose «{0}» (no suspect)",
   " sospetta di {0}": " suspects {0}",
   "SOSPETTI DELLA NOTTE": "SUSPICIONS OF THE NIGHT",
+  "SOSPETTI DI QUESTA NOTTE": "SUSPICIONS OF TONIGHT",
+  "FASCICOLI GIÀ APERTI": "DOSSIERS ALREADY OPENED",
+  "Elenco dei sospetti": "List of suspicions",
+  "Solo tu vedi questi sospetti e i fascicoli già aperti. Usali per decidere chi interrogare in tribunale.": "Only you can see these suspicions and the dossiers already opened. Use them to decide whom to question in court.",
   "Nessun sospetto raccolto questa notte.": "No suspicion collected tonight.",
   "Apri l'udienza pubblica ": "Open the public hearing ",
   "Suggerimenti per l'interrogatorio": "Interrogation prompts",
@@ -426,11 +430,11 @@ var EN = {
   "Dai il telefono al Magistrato": "Hand the phone to the Magistrate",
   "Il Magistrato conduce l'udienza e tiene il telefono in mano fino al voto. Apri soltanto quando lo smartphone è nelle tue mani.":
     "The Magistrate leads the hearing and keeps the phone until the vote. Open only when the smartphone is in your hands.",
-  "Turno {0}: {1} si è offerto volontario per testimoniare.":
-    "Round {0}: {1} volunteered to testify.",
-  "Turno {0}: il Magistrato interroga {1}, citato in una testimonianza.":
-    "Round {0}: the Magistrate interrogates {1}, named in a testimony.",
-  "Turno {0}: il Magistrato interroga {1}.": "Round {0}: the Magistrate interrogates {1}.",
+  "Atto {0}: {1} si è offerto volontario per testimoniare.":
+    "Act {0}: {1} volunteered to testify.",
+  "Atto {0}: il Magistrato interroga {1}, citato in una testimonianza.":
+    "Act {0}: the Magistrate interrogates {1}, named in a testimony.",
+  "Atto {0}: il Magistrato interroga {1}.": "Act {0}: the Magistrate interrogates {1}.",
   "Testimonianza volontaria": "Voluntary testimony",
   "Interrogatorio aggiuntivo": "Additional interrogation",
   Interrogatorio: "Interrogation",
@@ -532,11 +536,11 @@ var EN = {
   "Tutta la mafia è dietro le sbarre.": "The entire Mafia is behind bars.",
   "Nessuno teme più ricatti e autobomba.": "No one fears blackmail and car bombs anymore.",
   "Nessun Boss o scagnozzo è rimasto in libertà.": "No Boss or henchman remains at large.",
-  "Sei turni sono passati senza vincitori: {0} mafiosi contro {1} ancora in gioco.": "Six rounds have passed with no winner: {0} mobsters against {1} still in play.",
+  "{0} atti sono passati senza vincitori: {1} mafiosi contro {2} ancora in gioco.": "{0} acts have passed with no winner: {1} mobsters against {2} still in play.",
   "Boss e scagnozzi sono in maggioranza: {0} contro {1} ancora in gioco.":
     "Boss and henchmen are the majority: {0} against {1} still in play.",
-  "Sono trascorsi sei turni senza che la Mafia venisse fermata ({0} mafiosi contro {1} ancora in gioco).":
-    "Six rounds have passed without the Mafia being stopped ({0} mobsters against {1} still in play).",
+  "Sono trascorsi {0} atti senza che la Mafia venisse fermata ({1} mafiosi contro {2} ancora in gioco).":
+    "{0} acts have passed without the Mafia being stopped ({1} mobsters against {2} still in play).",
   "Tutta la Mafia è stata fermata: nessun Boss o scagnozzo è rimasto in libertà.":
     "The entire Mafia has been stopped: no Boss or henchman remains at large.",
   "In gioco": "In play",
@@ -547,6 +551,7 @@ var EN = {
   "PARTITA IN SOSPESO": "GAME IN PROGRESS",
   "Riprendiamo da dove eri?": "Shall we pick up where you left off?",
   "Turno ": "Round ",
+  "Atto ": "Act ",
   " giocatori ancora in gioco su 8": " players still in play out of 8",
   "Salvata il ": "Saved on ",
   "Il giro delle azioni segrete ripartirà dall’inizio, così nessuna scelta resta a metà.":
@@ -637,6 +642,12 @@ var EN = {
   "Magistrato": "Magistrate",
   "indicato dal Magistrato": "indicated by the Magistrate",
   "segnalazione": "tip",
+  "soffiata": "tip-off",
+  "Tempistiche della partita": "Game timing",
+  "Numero atti di gioco": "Number of acts",
+  "Durata udienza pubblica (minuti)": "Public hearing length (minutes)",
+  "Schermata pubblica": "Public screen",
+  "sospetto del Magistrato": "Magistrate's suspect",
   "scelta tua": "your choice",
   "Difesa per {0}": "Defense for {0}",
   "chi proteggere (al massimo 2)": "whom to protect (at most 2)",
@@ -727,6 +738,19 @@ var EN = {
   "Dopo che il Magistrato avrà segnalato il più sospetto alla luce delle indagini, la cittadinanza voterà chi mandare in prigione.": "After the Magistrate has named the most suspect in light of the investigation, the citizens will vote on whom to send to prison.",
   "Questo è quanto: leggete bene e seguite le indicazioni che trovate scritte nel dispositivo. Buon divertimento e che vinca il migliore!": "That is all: read carefully and follow the instructions written on the device. Have fun, and may the best win!",
   Pausa: "Pause",
+  "Suggerisci su chi indagare": "Suggest whom to investigate",
+  "Suggerisci alla Polizia su chi fare un'eventuale perquisizione.": "Suggest to the Police whom to search, if they decide to.",
+  "Suggerimento per la perquisizione": "Search suggestion",
+  "Nessun suggerimento": "No suggestion",
+  "Il Magistrato suggerisce di perquisire: ": "The Magistrate suggests searching: ",
+  "Dillo anche ai tuoi picciotti": "Tell your picciotti too",
+  "I tuoi picciotti riceveranno il nome che scegli per il depistaggio.": "Your picciotti will receive the name you choose for the diversion.",
+  "Azione della Polizia": "Police action",
+  "Non agire": "Do nothing",
+  "la scelta: Difesa, Perquisizione o Non agire": "your choice: Defense, Search or Do nothing",
+  "Quale bersaglio scegli?": "Which target do you choose?",
+  "Bersagli del Boss": "Boss's targets",
+  "L'icona sul bersaglio mostra l'azione già scelta da un compare. Un bersaglio non può essere colpito con due armi diverse: se un compare attacca con la rivoltella puoi solo unirti al suo conflitto a fuoco. Le armi già usate da un compare su un altro bersaglio non sono selezionabili.": "The icon on a target shows the action a fellow mafioso already chose. A target cannot be hit with two different weapons: if a fellow mafioso attacks with the revolver you can only join the shootout. Weapons already used by a fellow mafioso on another target cannot be selected.",
   "In mano a ": "Held by ",
   "Scelta iniziale del Magistrato": "Initial choice of the Magistrate",
   "Casuale": "Random",
@@ -745,7 +769,7 @@ var EN = {
   "affiliazione con la mafia": "affiliation with the mafia",
   "nessuna prova rilevante": "no relevant evidence",
   " Perquisizione (Atto {0}): prove incriminanti: {1}.": " Search (Act {0}): incriminating evidence: {1}.",
-  "Turno {0}: il Magistrato interroga {1}, perquisito dalla Polizia.": "Turn {0}: the Magistrate questions {1}, searched by the Police.",
+  "Atto {0}: il Magistrato interroga {1}, perquisito dalla Polizia.": "Act {0}: the Magistrate questions {1}, searched by the Police.",
   "Interrogatorio per la perquisizione": "Search questioning",
   "Interroga il perquisito.": "Question the searched person.",
   "La Polizia ha perquisito questa persona: puoi interrogarla subito, oltre al normale interrogatorio. Quando la selezioni, gli altri vengono nascosti e il suo dossier si apre subito.": "The Police searched this person: you can question them right away, in addition to the normal questioning. When you select them, the others are hidden and their dossier opens at once.",
@@ -868,14 +892,13 @@ var EN = {
   "Sei stato ricattato dalla Mafia.": "You were blackmailed by the Mafia.",
   "Sei un poliziotto corrotto: non proteggi nessuno.":
     "You are a corrupt police officer: you protect no one.",
-  "Turno {0}: hai identificato {1} come membro della Mafia.":
-    "Round {0}: you identified {1} as a member of the Mafia.",
-  "Turno {0} · {1}": "Round {0} · {1}",
+  "Atto {0}: hai identificato {1} come membro della Mafia.":
+    "Act {0}: you identified {1} as a member of the Mafia.",
+  "Atto {0} · {1}": "Act {0} · {1}",
   "I tuoi fascicoli": "Your dossiers",
   "Nessuna informazione privata finora.": "No private information so far.",
   "Magistrato in carica: {0}.": "Current Magistrate: {0}.",
   "Non è ancora successo nulla.": "Nothing has happened yet.",
-  "Turno {0}": "Round {0}",
   "In tribunale": "In court",
   "RIEPILOGO PERSONALE · ": "PERSONAL RECAP · ",
   "Prima di giocare, ricordati…": "Before you play, remember…",

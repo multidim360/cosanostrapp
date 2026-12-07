@@ -1,0 +1,187 @@
+/* SCHERMI ORIZZONTALI: tutto in una schermata, senza scorrere (da 720p in su) */
+@media (min-width: 900px) and (min-height: 500px) and (orientation: landscape) {
+  html {
+    font-size: clamp(13px, 1.4vh + 0.2vw, 22px);
+  }
+
+  /* la pagina occupa esattamente lo spazio sotto la testata */
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+  }
+  .app-shell > main {
+    flex: 1 0 auto;
+    min-height: 0;
+  }
+  .app-header {
+    min-height: 0;
+    padding-top: max(6px, env(safe-area-inset-top));
+    padding-bottom: 6px;
+  }
+  .header-logo img {
+    height: 2.6rem;
+  }
+  .app-header .text-button {
+    min-height: 36px;
+  }
+
+  .app-shell > main:is(.content-page, .action-page, .verdict-page, .discussion-page, .vote-page, .round-page, .private-dossier, .privacy-page, .game-over) {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+  main h1,
+  .privacy-page h1,
+  .game-over h1 {
+    font-size: 2.3rem;
+    margin-top: 0;
+    margin-bottom: 8px;
+  }
+  .private-dossier h1 {
+    font-size: 3.6rem;
+  }
+  main h2 {
+    margin-top: 8px;
+    margin-bottom: 6px;
+  }
+  main p {
+    margin-top: 6px;
+    margin-bottom: 6px;
+    line-height: 1.35;
+  }
+  main :is(.secret-result, .action-banner, .witness-note, .protocol-card, .mag-note, .blackmail-note, .objective-box) {
+    margin-top: 6px;
+    margin-bottom: 6px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  main :is(.primary-action, .dark-action, .secondary-action, .privacy-action) {
+    min-height: 40px;
+    margin-top: 8px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  main :is(select, input) {
+    min-height: 38px;
+  }
+  main .event-stack {
+    gap: 6px;
+    margin: 8px 0;
+  }
+  main .event-row {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  main .roster {
+    margin: 8px 0;
+    padding-top: 8px;
+  }
+  main .name-grid {
+    margin-top: 6px;
+    gap: 8px;
+  }
+  main fieldset {
+    margin-top: 4px;
+    margin-bottom: 4px;
+  }
+  main .sticky-action {
+    margin-top: 8px;
+  }
+  .privacy-icon {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 8px;
+  }
+  main .timer-ring {
+    margin-top: 8px;
+    margin-bottom: 6px;
+  }
+  .discussion-page > .timer-ring {
+    width: 9rem;
+    height: 9rem;
+  }
+
+  /* pagine ricche di contenuto: tre colonne quando c'e' larghezza */
+  .app-shell > main:is(.content-page, .discussion-page, .action-page) {
+    columns: 3 320px;
+    column-gap: 32px;
+    padding-left: max(28px, calc((100% - 1700px) / 2));
+    padding-right: max(28px, calc((100% - 1700px) / 2));
+  }
+  .app-shell > main.action-page:not(:has(> :nth-child(9))) {
+    columns: 2;
+  }
+
+  /* schermata iniziale */
+  .hero-panel {
+    min-height: 0;
+    padding-top: 20px;
+    padding-bottom: 16px;
+  }
+  .hero-panel > .title-logo {
+    margin-bottom: 12px;
+  }
+  .promise-strip {
+    padding-top: 0;
+    padding-bottom: 8px;
+  }
+  .promise-strip > div {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .welcome-page {
+    min-height: 0;
+  }
+
+  /* regole e finestre */
+  .rules-modal {
+    width: min(96%, 1500px);
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+  .rules-modal ol {
+    display: block;
+    columns: 4 260px;
+    column-gap: 24px;
+    margin: 10px 0;
+  }
+  .rules-modal li {
+    break-inside: avoid;
+    padding: 5px 0;
+  }
+
+  /* riepilogo (finestra e pagine): su tre colonne */
+  .rules-modal:has(.roster) {
+    display: block;
+    columns: 3 300px;
+    column-gap: 28px;
+  }
+  .rules-modal:has(.roster) > .modal-head {
+    column-span: all;
+  }
+  .rules-modal:has(.roster) :is(.event-row, .secret-result, .witness-note, .roster-person) {
+    break-inside: avoid;
+  }
+  .rules-modal:has(.roster) .roster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 8px 0;
+  }
+  .rules-modal:has(.roster) :is(p, .secret-result, .witness-note) {
+    margin-top: 5px;
+    margin-bottom: 5px;
+  }
+  .rules-modal:has(.roster) :is(.secret-result, .witness-note, .event-row) {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  .app-shell > main > div:has(.roster, .event-stack) {
+    break-inside: auto;
+  }
+  .rules-modal li strong {
+    font-size: 0.82rem;
+  }
+  .rules-modal li span {
+    font-size: 0.76rem;
+    line-height: 1.3;
+  }
+}

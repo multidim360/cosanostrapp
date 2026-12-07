@@ -3,6 +3,10 @@
    It = tendina 'Seleziona un giocatore'       Dq = domanda con due tasti (+ tendina)
    Nm = scelta multipla di nomi (chip)          Lt = selettore arma/difesa
    Rt = elenco giocatori e loro stato            zt = radice dell'app (router) */
+/* (IO) accanto al giocatore di turno quando il suo nome compare in un elenco */
+function cnMeTag(id) {
+  return window.__cnMe != null && id === window.__cnMe ? (window.__cnLang === `en` ? ` (ME)` : ` (IO)`) : ``;
+}
 function It({
   label: e,
   players: t,
@@ -27,14 +31,14 @@ function It({
         children: [
           (0, j.jsx)(`option`, { value: ``, disabled: !0, children: X`Seleziona un giocatore` }),
           t.map((p) =>
-            (0, j.jsx)(`option`, { value: p.id, children: p.name + (tg && tg[p.id] ? ` (` + tg[p.id] + `)` : ``) }, p.id),
+            (0, j.jsx)(`option`, { value: p.id, children: p.name + cnMeTag(p.id) + (tg && tg[p.id] ? ` (` + tg[p.id] + `)` : ``) }, p.id),
           ),
         ],
       }),
     ],
   });
 }
-function Dq({ q, a, b, mode, onA, onB, players, selected, onSelect, listLabel, tags }) {
+function Dq({ q, a, b, mode, onA, onB, players, selected, onSelect, listLabel, tags, help }) {
   let bs = { padding: `10px 8px`, lineHeight: 1.2, fontSize: `.8rem` };
   return (0, j.jsxs)(`div`, {
     className: `dq-block`,
@@ -50,6 +54,7 @@ function Dq({ q, a, b, mode, onA, onB, players, selected, onSelect, listLabel, t
         },
         children: q,
       }),
+      help && (0, j.jsx)(`p`, { className: `action-help susp-help`, children: help }),
       (0, j.jsxs)(`div`, {
         className: `segmented`,
         style: { marginBottom: `18px` },
@@ -97,11 +102,12 @@ function Nm({ label: e, players: t, selected: n, onToggle: r }) {
               type: `button`,
               "aria-label": e.name,
               "aria-pressed": n.includes(e.id),
+              disabled: !!e.disabled,
               className: n.includes(e.id) ? `selected` : ``,
               onClick: () => r(e.id),
               children: [
                 (0, j.jsx)(`span`, { children: e.name.slice(0, 1).toUpperCase() }),
-                (0, j.jsx)(`strong`, { children: e.name }),
+                (0, j.jsx)(`strong`, { children: e.name + cnMeTag(e.id) }),
                 e.badges &&
                   e.badges.length > 0 &&
                   (0, j.jsx)(`span`, {

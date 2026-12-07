@@ -221,3 +221,54 @@
   line-height: 1.45;
 }
 
+
+/* Tribunale: sospetti e fascicoli comprimibili (visibili solo al Magistrato) */
+.trib-acc {
+  border: 1px solid #201f1b42;
+  border-left: 4px solid var(--red);
+  background: #fffcf38c;
+  margin-bottom: 8px;
+}
+.trib-acc.open {
+  border-left-color: var(--blue);
+}
+.trib-acc-head {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 14px;
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+.trib-acc-head:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+.trib-acc-head span {
+  flex: 1;
+}
+.trib-acc-head em {
+  font-style: normal;
+  opacity: 0.65;
+  font-size: 0.78rem;
+}
+.trib-acc-head i {
+  font-style: normal;
+  font-size: 1.2rem;
+  width: 1.2rem;
+  text-align: center;
+}
+.trib-acc-body {
+  padding: 0 10px 2px;
+}
+.trib-acc-body .event-stack {
+  margin: 4px 0 10px;
+}
