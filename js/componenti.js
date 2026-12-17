@@ -65,25 +65,26 @@ function NameButtons({ label, players, selected, onSelect }) {
     ],
   });
 }
-function Dq({ q, a, b, mode, onA, onB, players, selected, onSelect, listLabel, tags, help }) {
+function Dq({ q, a, b, mode, onA, onB, players, selected, onSelect, listLabel, tags, help, iconA, iconB, banner, extra }) {
   let bs = { padding: `10px 8px`, lineHeight: 1.2, fontSize: `.8rem` };
   return (0, j.jsxs)(`div`, {
     className: `dq-block`,
     style: { margin: `6px 0 24px` },
     children: [
-      (0, j.jsx)(`p`, {
-        style: {
-          fontFamily: `var(--font-display)`,
-          fontSize: `1.4rem`,
-          lineHeight: 1.15,
-          letterSpacing: `-.02em`,
-          margin: `0 0 14px`,
-        },
-        children: q,
-      }),
+      banner ||
+        (0, j.jsx)(`p`, {
+          style: {
+            fontFamily: `var(--font-display)`,
+            fontSize: `1.4rem`,
+            lineHeight: 1.15,
+            letterSpacing: `-.02em`,
+            margin: `0 0 14px`,
+          },
+          children: q,
+        }),
       help && (0, j.jsx)(`p`, { className: `action-help susp-help`, children: help }),
       (0, j.jsxs)(`div`, {
-        className: `segmented`,
+        className: `segmented has-icons`,
         style: { marginBottom: `18px` },
         role: `group`,
         "aria-label": q,
@@ -93,14 +94,14 @@ function Dq({ q, a, b, mode, onA, onB, players, selected, onSelect, listLabel, t
             className: mode === `yes` ? `active` : ``,
             style: bs,
             onClick: onA,
-            children: a,
+            children: [(0, j.jsx)(`span`, { className: `btn-ico`, "aria-hidden": `true`, dangerouslySetInnerHTML: { __html: ICO[iconA || `idea`] } }), a],
           }),
           (0, j.jsx)(`button`, {
             type: `button`,
             className: mode === `no` ? `active` : ``,
             style: bs,
             onClick: onB,
-            children: b,
+            children: [(0, j.jsx)(`span`, { className: `btn-ico`, "aria-hidden": `true`, dangerouslySetInnerHTML: { __html: ICO[iconB || `muto`] } }), b],
           }),
         ],
       }),
@@ -112,6 +113,7 @@ function Dq({ q, a, b, mode, onA, onB, players, selected, onSelect, listLabel, t
           onSelect: onSelect,
           tags: tags,
         }),
+      mode === `yes` && extra && (0, j.jsx)(`div`, { className: `dq-extra`, children: extra }),
     ],
   });
 }

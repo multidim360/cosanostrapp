@@ -234,3 +234,44 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* Obiettivi del Magistrato e pulsanti della Polizia */
+.mag-orders, .mag-order, .cop-target { display: grid; gap: 10px; }
+.mag-order { margin-bottom: 14px; }
+.cop-target { margin-bottom: 10px; }
+.cop-btn { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; text-align: left; border: 2px solid currentColor; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.cop-btn > span:last-child { display: grid; }
+.cop-btn small { opacity: .75; }
+.cop-btn.selected { background: #17324f; border-color: #17324f; color: #fff; }
+.cop-btn:disabled { opacity: .45; cursor: default; }
+.witness-tip { display: grid; gap: 12px; margin: 4px 0 18px; }
+.cop-btn { position: relative; padding-right: 58px; min-height: 64px; }
+.cop-tool { position: absolute; top: 6px; right: 8px; display: grid; place-items: center; width: 30px; height: 30px; font-size: 22px; line-height: 1; }
+.cop-tool svg { width: 28px; height: 28px; }
+
+/* Boss: depistaggio con banner e tasto «Dillo ai tuoi scagnozzi» sotto la lista dei nomi */
+.dq-block .action-banner { margin: 0 -20px 18px; }
+.action-banner .btn-ico { flex: none; display: inline-flex; }
+.action-banner .btn-ico svg { width: 26px; height: 26px; }
+.dq-block .dq-extra { margin: 4px 0 0; }
+.dq-block .boss-actions { margin: 0; display: grid; gap: 0; }
+.secondary-action.has-ico { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.secondary-action.has-ico .btn-ico svg { width: 22px; height: 22px; }
+@media (min-width: 900px) and (min-height: 500px) and (orientation: landscape) {
+  main.boss-multi .dq-block .action-banner { margin: 0 0 18px; }
+}
+
+/* Poliziotto: icone di cio' che hanno gia' fatto i colleghi, a destra del nome */
+.cop-btn { padding-right: 16px; }
+.cop-btn .cop-tools { position: static; margin-left: auto; display: flex; align-items: center; gap: 6px; flex: none; }
+.cop-btn .cop-tool { position: static; flex: none; }
+.cop-btn .cop-tool.cop-mate { opacity: .6; width: 30px; height: 30px; }
+.cop-btn .cop-tool.cop-mate + .cop-tool:not(.cop-mate) { padding-left: 6px; border-left: 2px solid currentColor; }
+
+/* Poliziotto: persone gia' trattate dai colleghi, icone dei mezzi sempre ben visibili a destra */
+.cop-btn:disabled { opacity: 1; }
+.cop-btn:disabled strong { opacity: .5; }
+.cop-btn .cop-tool.cop-mate { opacity: 1; }
+
+/* Mafia: il bersaglio selezionato e' rosso, non blu */
+.rc-mafia .cop-btn.selected { background: var(--red-dark); border-color: var(--red-dark); color: #fff; }

@@ -68,6 +68,14 @@ function cnArmi(atto) {
 }
 var PS = [`giubbotto`, `cane`, `pattugliamento`];
 var ICO = {
+  idea: `<svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M18 33c0-6-7-8-7-16a13 13 0 0 1 26 0c0 8-7 10-7 16z"/><path d="M19 39h10M21 44h6"/></svg>`,
+  manette: `<svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="31" r="9"/><circle cx="36" cy="31" r="9"/><rect x="7" y="9" width="10" height="9" rx="2"/><rect x="31" y="9" width="10" height="9" rx="2"/><path d="M17 13.500h14"/><path d="M12 18v4M36 18v4"/></svg>`,
+  maschera: `<svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M5 15c6-3 12-3 19 0 7-3 13-3 19 0 0 13-4 22-11 22-4 0-6-4-8-4s-4 4-8 4C9 37 5 28 5 15z"/><path d="M13 22c2 2 6 2 8 0M27 22c2 2 6 2 8 0"/></svg>`,
+  busta: `<svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="10" width="40" height="28" rx="3"/><path d="M5 13l19 15 19-15"/></svg>`,
+  occhio: `<svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M3 24s8-13 21-13 21 13 21 13-8 13-21 13S3 24 3 24z"/><circle cx="24" cy="24" r="6"/></svg>`,
+  muto: `<svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="20"/><path d="M13 31h22M18 27v8M24 27v8M30 27v8"/><path d="M16 18h2M30 18h2"/></svg>`,
+  pericolo: `<svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M24 6 3 42h42z"/><path d="M24 19v10M24 35.5v.5"/></svg>`,
+  sospetto: `<svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="20"/><path d="M18 19a6 6 0 1 1 9 5c-2 1.3-3 2.5-3 5M24 35.5v.5"/></svg>`,
   difesa: `<svg viewBox="0 0 48 48" width="34" height="34" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M24 4 7 10v12c0 10.500 7.200 18.500 17 22 9.800-3.500 17-11.500 17-22V10L24 4zm0 6.200 11 3.900V22c0 7.300-4.700 13-11 15.800C17.700 35 13 29.300 13 22v-7.900l11-3.900z"/></svg>`,
   perquisizione: `<svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="4.500" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="12"/><path d="m29 29 13 13"/></svg>`,
   attacco: `<svg viewBox="0 0 48 48" width="34" height="34" fill="currentColor" fill-rule="evenodd" xmlns="http://www.w3.org/2000/svg"><path d="M24 6a18 18 0 1 0 0 36a18 18 0 0 0 0-36zm0 5a13 13 0 1 1 0 26a13 13 0 0 1 0-26zm0 9.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7z"/><path fill-rule="nonzero" d="M22 1.5h4V14h-4zM22 34h4v12.500h-4zM1.500 22H14v4H1.500zM34 22h12.500v4H34z"/></svg>`,
@@ -132,9 +140,7 @@ var jt = {
 };
 var Mt = () => ({
   ops: [],
-  searchBy: null,
   bossShare: false,
-  searchId: null,
   mafiaPick: {},
   police: {},
   bossPunishId: null,
@@ -146,9 +152,12 @@ var Mt = () => ({
   mafiaAbstentions: {},
   witnessTipId: null,
   witnessTipLate: false,
+  witnessMode: null,
+  witnessTipSel: null,
+  witnessTipKind: null,
   mafiaJoin: {},
   policeSuggestionId: null,
-  searchSuggestionId: null,
+  magOrders: [],
   suspicions: {},
   susYes: {},
   investigationTargetId: null,
